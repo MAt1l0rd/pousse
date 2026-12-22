@@ -275,10 +275,11 @@ def init() -> dict:
         con.execute(
             """INSERT INTO plante (cle, nom, espece, emplacement_cle, pot_diametre_cm,
                                    pot_matiere, pot_drainage, coef_perso, notes,
-                                   responsable, actif)
-               VALUES (?,?,?,?,?,?,?,?,?,?,1)
+                                   responsable, portrait, actif)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,1)
                ON CONFLICT(cle) DO UPDATE SET
                  nom=excluded.nom, espece=excluded.espece,
+                 -- `portrait` n'est pas repris ici : l'app en est maitre ensuite.
                  -- L'app gagne sur le seed une fois la plante deplacee.
                  emplacement_cle=CASE WHEN plante.emplacement_manuel = 1
                                       THEN plante.emplacement_cle
@@ -289,7 +290,7 @@ def init() -> dict:
             (p["cle"], p["nom"], p["espece"], p.get("emplacement"), p.get("pot_diametre_cm"),
              p.get("pot_matiere"), int(bool(p.get("pot_drainage", True))),
              float(p.get("coef_perso") or 1.0), p.get("notes"),
-             p.get("responsable") or "moi"),
+             p.get("responsable") or "moi", p.get("portrait")),
         )
         rapport["plantes"] += 1
 

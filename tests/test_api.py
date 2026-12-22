@@ -674,6 +674,22 @@ def test_les_plantes_des_colocs_ne_rappellent_jamais():
         con.close()
 
 
+def test_les_plantes_d_exemple_ont_une_vraie_photo():
+    with TestClient(app) as c:
+        exemples = [p for p in c.get("/api/plantes").json()
+                    if (p["portrait"] or "").startswith("/exemples/")]
+        assert exemples
+        for p in exemples:
+            assert p["portrait_carte"].endswith(".carte.webp")
+            for url in (p["portrait"], p["portrait_carte"]):
+                assert c.get(url).headers["content-type"] == "image/webp"
+        # Retirer la photo tient apres un redemarrage : l'app est maitre.
+        pid = exemples[-1]["id"]
+        assert c.delete(f"/api/plantes/{pid}/portrait").status_code == 200
+    with TestClient(app) as c:
+        assert c.get(f"/api/plantes/{pid}").json()["portrait"] is None
+
+
 def test_portrait_refuse_une_photo_non_detouree():
     import io
 

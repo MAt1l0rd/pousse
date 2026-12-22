@@ -1592,79 +1592,74 @@ emplacements:
     orientation: est
     distance_m: 1
 
-  - cle: bureau-etagere
-    nom: Étagère
-    piece: Bureau
-    orientation: est
-    distance_m: 2
-
   - cle: bain-etagere
     nom: Étagère du haut
     piece: Salle de bain
     orientation: nord
     distance_m: 2
 
+# `portrait` : photo détourée, rangée dans web/. Facultatif, et lu une seule fois :
+# ensuite, la photo se change dans l'app (Modifier).
 plantes:
-  - cle: monstera-adansonii
-    nom: Monstera adansonii
-    espece: monstera-adansonii
+  - cle: philodendron-brasil
+    nom: Philodendron Brasil
+    espece: philodendron-hederaceum
     emplacement: salon-table
-    pot_diametre_cm: 14
-    pot_matiere: plastique
-    arrose_il_y_a: 6
-
-  - cle: plante-araignee
-    nom: Plante araignée
-    espece: chlorophytum-comosum
-    emplacement: salon-table
-    pot_diametre_cm: 12
+    pot_diametre_cm: 15
     pot_matiere: ceramique
-    arrose_il_y_a: 7
+    arrose_il_y_a: 8
+    portrait: exemples/philodendron-brasil.webp
 
-  - cle: cactus-raquette
-    nom: Cactus raquette
-    espece: cactus
-    emplacement: cuisine-rebord
-    pot_diametre_cm: 9
-    pot_matiere: terre_cuite
-    arrose_il_y_a: 20
+  - cle: pachira-creme
+    nom: Pachira (pot crème)
+    espece: pachira-aquatica
+    emplacement: salon-table
+    pot_diametre_cm: 16
+    pot_matiere: ceramique
+    arrose_il_y_a: 9
+    portrait: exemples/pachira-creme.webp
 
-  - cle: pilea
-    nom: Pilea
+  - cle: pilea-sugar
+    nom: Pilea Sugar
     espece: pilea-peperomioides
     emplacement: cuisine-rebord
     pot_diametre_cm: 12
-    pot_matiere: terre_cuite
+    pot_matiere: ceramique
     arrose_il_y_a: 4
+    portrait: exemples/pilea-sugar.webp
 
-  - cle: cactus-de-noel
-    nom: Cactus de Noël
-    espece: schlumbergera
+  - cle: croton
+    nom: Croton
+    espece: codiaeum-variegatum
+    emplacement: cuisine-rebord
+    pot_diametre_cm: 14
+    pot_matiere: ceramique
+    arrose_il_y_a: 3
+    portrait: exemples/croton.webp
+
+  - cle: pachira-gris
+    nom: Pachira (pot gris et blanc)
+    espece: pachira-aquatica
+    emplacement: chambre-commode
+    pot_diametre_cm: 18
+    pot_matiere: ceramique
+    arrose_il_y_a: 5
+    portrait: exemples/pachira-gris.webp
+
+  - cle: zz-plant
+    nom: ZZ plant
+    espece: zamioculcas-zamiifolia
     emplacement: chambre-commode
     pot_diametre_cm: 11
-    pot_matiere: plastique
-    arrose_il_y_a: 9
+    pot_matiere: ceramique
+    arrose_il_y_a: 12
+    portrait: exemples/zz-plant.webp
 
-  - cle: fittonia
-    nom: Fittonia rouge
-    espece: fittonia-albivenis
-    emplacement: bureau-etagere
-    pot_diametre_cm: 9
-    pot_matiere: plastique
-    arrose_il_y_a: 6
-
-  - cle: fougere
-    nom: Fougère nid d’oiseau
+  - cle: fougere-crispy-wave
+    nom: Fougère Crispy Wave
     espece: asplenium-nidus
     emplacement: bain-etagere
     pot_diametre_cm: 13
-    pot_matiere: plastique
-    arrose_il_y_a: 5
-
-  - cle: sansevieria
-    nom: Langue de belle-mère
-    espece: dracaena-trifasciata
-    emplacement: bain-etagere
-    pot_diametre_cm: 15
     pot_matiere: ceramique
-    arrose_il_y_a: 12
+    arrose_il_y_a: 5
+    portrait: exemples/fougere-crispy-wave.webp

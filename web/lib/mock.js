@@ -10,37 +10,43 @@ const ECART = Math.round((Date.parse(JOUR) - Date.parse(FIGE)) / 864e5);
 const glisse = d => new Date(Date.parse(d) + ECART * 864e5).toISOString().slice(0, 10);
 // Intervalles calcules pour l'ete : la demo n'affiche donc pas de saison.
 export const SAISON = '';
-export const PIECES = ["Salon", "Cuisine", "Chambre", "Bureau", "Salle de bain"];
+export const PIECES = ["Salon", "Cuisine", "Chambre", "Salle de bain"];
 const FIGEES = [
   {
     "id": 1,
-    "cle": "monstera-adansonii",
-    "nom": "Monstera adansonii",
-    "espece": "Monstera adansonii",
-    "nom_fr": "Monstera adansonii",
+    "cle": "philodendron-brasil",
+    "nom": "Philodendron Brasil",
+    "espece": "Philodendron hederaceum",
+    "nom_fr": "Philodendron grimpant",
     "piece": "Salon",
     "emplacement": "Table basse",
     "emplacement_lumiere": "Forte (soleil direct)",
     "photo": null,
-    "pot": "Plastique 14 cm",
-    "lumiere_badge": "☀️☀️ Vive indirecte · 🚫 soleil de midi",
-    "lumiere_texte": "Lumière vive indirecte : à 1-2 m d'une fenêtre sud, ou juste à côté d'une fenêtre est ou ouest. Le soleil direct de midi brûle ses feuilles fines, plus vite que sur une deliciosa.",
-    "arrosage_comment": "Environ 350 ml. Laisser sécher les 2-3 premiers cm. Elle sèche nettement plus vite que la Monstera deliciosa : feuilles plus fines, pot plus petit. Arroser par le haut jusqu'à écoulement, puis vider la soucoupe. Feuilles molles et pendantes = elle a soif ; feuilles jaunes du bas = trop d'eau.",
+    "portrait": "exemples/philodendron-brasil.webp",
+    "portrait_carte": "exemples/philodendron-brasil.carte.webp",
+    "pot": "Ceramique vernissee 15 cm",
+    "lumiere_badge": "☀️ Moyenne à vive · 🚫 soleil direct",
+    "lumiere_texte": "Lumière moyenne à vive indirecte. Fenêtre est/ouest idéale. Jamais de soleil direct prolongé.",
+    "arrosage_comment": "Environ 400 ml. Laisser sécher les 2-3 premiers cm. Arroser par le haut jusqu'à écoulement.",
     "toxique_animaux": true,
     "notes": null,
     "soins": [
       {
         "type": "arrosage",
         "type_label": "Arroser",
-        "intervalle_jours": 5,
+        "intervalle_jours": 7,
         "calcul": [
           {
             "libelle": "base espece",
-            "valeur": "7 j"
+            "valeur": "9 j"
           },
           {
-            "libelle": "pot 14 cm",
-            "valeur": "×0,86"
+            "libelle": "pot 15 cm",
+            "valeur": "×0,9"
+          },
+          {
+            "libelle": "ceramique vernissee",
+            "valeur": "×1,05"
           },
           {
             "libelle": "forte lumiere",
@@ -48,15 +54,15 @@ const FIGEES = [
           }
         ],
         "source": "estime",
-        "dernier_le": "2026-08-25",
+        "dernier_le": "2026-08-23",
         "etat": "a_verifier",
-        "oublie_le": "2026-09-02",
-        "jours_depuis": 6,
+        "oublie_le": "2026-09-03",
+        "jours_depuis": 8,
         "due_le": "2026-08-30",
         "dans_jours": 0,
         "retard_jours": 1,
         "du": true,
-        "comment": "Environ 350 ml. Laisser sécher les 2-3 premiers cm. Elle sèche nettement plus vite que la Monstera deliciosa : feuilles plus fines, pot plus petit. Arroser par le haut jusqu'à écoulement, puis vider la soucoupe. Feuilles molles et pendantes = elle a soif ; feuilles jaunes du bas = trop d'eau."
+        "comment": "Environ 400 ml. Laisser sécher les 2-3 premiers cm. Arroser par le haut jusqu'à écoulement."
       },
       {
         "type": "fertilisation",
@@ -115,20 +121,20 @@ const FIGEES = [
       {
         "type": "rempotage",
         "type_label": "Rempoter",
-        "intervalle_jours": 548,
+        "intervalle_jours": 731,
         "calcul": [
           {
             "libelle": "base espece",
-            "valeur": "18 mois"
+            "valeur": "24 mois"
           }
         ],
         "source": "estime",
         "dernier_le": "2026-05-05",
-        "due_le": "2027-11-04",
-        "dans_jours": 430,
+        "due_le": "2028-05-05",
+        "dans_jours": 613,
         "retard_jours": 0,
         "du": false,
-        "comment": "Croissance rapide. Un tuteur ou un support à grimper fait grossir les feuilles."
+        "comment": null
       }
     ],
     "journal": [
@@ -136,7 +142,7 @@ const FIGEES = [
         "id": 1005,
         "type": "arrosage",
         "type_label": "Arroser",
-        "date": "2026-08-25",
+        "date": "2026-08-23",
         "note": null,
         "symptomes": [],
         "mesures": null,
@@ -150,8 +156,8 @@ const FIGEES = [
         "note": null,
         "symptomes": [],
         "mesures": {
-          "hauteur_cm": 38,
-          "feuilles": 12
+          "hauteur_cm": 22,
+          "feuilles": 29
         },
         "photos": []
       },
@@ -160,13 +166,13 @@ const FIGEES = [
         "type": "observation",
         "type_label": "Observation",
         "date": "2026-07-22",
-        "note": "Premiere fenestration sur la feuille du haut.",
+        "note": "Une feuille presque toute lime.",
         "symptomes": [
           "nouvelles-pousses"
         ],
         "mesures": {
-          "hauteur_cm": 34,
-          "feuilles": 11
+          "hauteur_cm": 20,
+          "feuilles": 26
         },
         "photos": []
       },
@@ -178,8 +184,8 @@ const FIGEES = [
         "note": null,
         "symptomes": [],
         "mesures": {
-          "hauteur_cm": 29,
-          "feuilles": 9
+          "hauteur_cm": 17,
+          "feuilles": 21
         },
         "photos": []
       },
@@ -193,8 +199,8 @@ const FIGEES = [
           "nouvelles-pousses"
         ],
         "mesures": {
-          "hauteur_cm": 24,
-          "feuilles": 7
+          "hauteur_cm": 14,
+          "feuilles": 17
         },
         "photos": []
       },
@@ -203,7 +209,7 @@ const FIGEES = [
         "type": "rempotage",
         "type_label": "Rempoter",
         "date": "2026-05-05",
-        "note": "Passee en 10 cm, terreau + perlite.",
+        "note": "Coupe basse, terreau + perlite.",
         "symptomes": [],
         "mesures": null,
         "photos": []
@@ -212,33 +218,35 @@ const FIGEES = [
   },
   {
     "id": 2,
-    "cle": "plante-araignee",
-    "nom": "Plante araignée",
-    "espece": "Chlorophytum comosum",
-    "nom_fr": "Plante araignée",
+    "cle": "pachira-creme",
+    "nom": "Pachira (pot crème)",
+    "espece": "Pachira aquatica",
+    "nom_fr": "Pachira (arbre à argent)",
     "piece": "Salon",
     "emplacement": "Table basse",
     "emplacement_lumiere": "Forte (soleil direct)",
     "photo": null,
-    "pot": "Ceramique vernissee 12 cm",
-    "lumiere_badge": "☀️☀️ Vive indirecte à moyenne",
-    "lumiere_texte": "Lumière vive indirecte à moyenne. Tolérante. Le soleil direct pâle ses rayures.",
-    "arrosage_comment": "Environ 200 ml. Laisser sécher les 2-3 premiers cm. Bouts de feuilles bruns = calcaire ou fluor : passer à l'eau filtrée.",
+    "portrait": "exemples/pachira-creme.webp",
+    "portrait_carte": "exemples/pachira-creme.carte.webp",
+    "pot": "Ceramique vernissee 16 cm",
+    "lumiere_badge": "☀️☀️ Vive indirecte",
+    "lumiere_texte": "Lumière vive indirecte. Elle tolère un peu de soleil direct doux, du matin ou de fin de journée, mais pas le plein soleil de midi. En faible lumière elle s'étiole et perd ses feuilles du bas.",
+    "arrosage_comment": "Environ 450 ml. Laisser sécher la moitié supérieure du pot. Son tronc stocke de l'eau : le sur-arrosage est de loin la première cause de mort — feuilles jaunes qui tombent, base du tronc qui ramollit. Vider impérativement le cache-pot après arrosage, l'eau qui stagne dessous ne se voit pas.",
     "toxique_animaux": false,
     "notes": null,
     "soins": [
       {
         "type": "arrosage",
         "type_label": "Arroser",
-        "intervalle_jours": 6,
+        "intervalle_jours": 10,
         "calcul": [
           {
             "libelle": "base espece",
-            "valeur": "8 j"
+            "valeur": "12 j"
           },
           {
-            "libelle": "pot 12 cm",
-            "valeur": "×0,78"
+            "libelle": "pot 16 cm",
+            "valeur": "×0,93"
           },
           {
             "libelle": "ceramique vernissee",
@@ -250,30 +258,30 @@ const FIGEES = [
           }
         ],
         "source": "estime",
-        "dernier_le": "2026-08-24",
-        "etat": "a_verifier",
-        "oublie_le": "2026-09-02",
-        "jours_depuis": 7,
-        "due_le": "2026-08-30",
-        "dans_jours": 0,
-        "retard_jours": 1,
-        "du": true,
-        "comment": "Environ 200 ml. Laisser sécher les 2-3 premiers cm. Bouts de feuilles bruns = calcaire ou fluor : passer à l'eau filtrée."
+        "dernier_le": "2026-08-22",
+        "etat": "ok",
+        "oublie_le": "2026-09-06",
+        "jours_depuis": 9,
+        "due_le": "2026-09-01",
+        "dans_jours": 1,
+        "retard_jours": 0,
+        "du": false,
+        "comment": "Environ 450 ml. Laisser sécher la moitié supérieure du pot. Son tronc stocke de l'eau : le sur-arrosage est de loin la première cause de mort — feuilles jaunes qui tombent, base du tronc qui ramollit. Vider impérativement le cache-pot après arrosage, l'eau qui stagne dessous ne se voit pas."
       },
       {
         "type": "fertilisation",
         "type_label": "Fertiliser",
-        "intervalle_jours": 28,
+        "intervalle_jours": 30,
         "calcul": [
           {
             "libelle": "base espece",
-            "valeur": "28 j"
+            "valeur": "30 j"
           }
         ],
         "source": "estime",
         "dernier_le": "2026-08-06",
-        "due_le": "2026-09-03",
-        "dans_jours": 3,
+        "due_le": "2026-09-05",
+        "dans_jours": 5,
         "retard_jours": 0,
         "du": false,
         "comment": null
@@ -294,7 +302,7 @@ const FIGEES = [
         "dans_jours": 14,
         "retard_jours": 0,
         "du": false,
-        "comment": null
+        "comment": "À tourner : sans ça elle se penche franchement vers la fenêtre."
       },
       {
         "type": "nettoyage",
@@ -317,37 +325,35 @@ const FIGEES = [
       {
         "type": "rempotage",
         "type_label": "Rempoter",
-        "intervalle_jours": 548,
+        "intervalle_jours": 731,
         "calcul": [
           {
             "libelle": "base espece",
-            "valeur": "18 mois"
+            "valeur": "24 mois"
           }
         ],
         "source": "estime",
         "dernier_le": null,
-        "due_le": "2028-03-01",
-        "dans_jours": 548,
+        "due_le": "2028-08-31",
+        "dans_jours": 731,
         "retard_jours": 0,
         "du": false,
-        "comment": "Racines charnues qui remplissent vite le pot."
+        "comment": null
       }
     ],
     "journal": [
       {
-        "id": 1018,
+        "id": 1007,
         "type": "arrosage",
         "type_label": "Arroser",
-        "date": "2026-08-24",
-        "note": "Pointes brunes, l'eau du robinet peut-etre.",
-        "symptomes": [
-          "feuilles-seches"
-        ],
+        "date": "2026-08-22",
+        "note": null,
+        "symptomes": [],
         "mesures": null,
         "photos": []
       },
       {
-        "id": 1017,
+        "id": 1006,
         "type": "fertilisation",
         "type_label": "Fertiliser",
         "date": "2026-08-06",
@@ -360,119 +366,17 @@ const FIGEES = [
   },
   {
     "id": 3,
-    "cle": "cactus-raquette",
-    "nom": "Cactus raquette",
-    "espece": "Cactaceae spp.",
-    "nom_fr": "Cactus",
-    "piece": "Cuisine",
-    "emplacement": "Rebord de fenêtre",
-    "emplacement_lumiere": "Forte (soleil direct)",
-    "photo": null,
-    "pot": "Terre cuite 9 cm",
-    "lumiere_badge": "☀️☀️☀️ Plein soleil direct",
-    "lumiere_texte": "Plein soleil direct, fenêtre sud. Tout le reste est un compromis.",
-    "arrosage_comment": "Environ 50 ml. En hiver, quasiment rien : un cactus au repos, arrosé, pourrit. Reprendre progressivement en mars.",
-    "toxique_animaux": false,
-    "notes": null,
-    "soins": [
-      {
-        "type": "arrosage",
-        "type_label": "Arroser",
-        "intervalle_jours": 14,
-        "calcul": [
-          {
-            "libelle": "base espece",
-            "valeur": "24 j"
-          },
-          {
-            "libelle": "pot 9 cm",
-            "valeur": "×0,75"
-          },
-          {
-            "libelle": "terre cuite",
-            "valeur": "×0,8"
-          },
-          {
-            "libelle": "forte lumiere",
-            "valeur": "×0,85"
-          },
-          {
-            "libelle": "plancher espece",
-            "valeur": "14 j"
-          }
-        ],
-        "source": "estime",
-        "dernier_le": "2026-08-11",
-        "etat": "a_verifier",
-        "oublie_le": "2026-09-01",
-        "jours_depuis": 20,
-        "due_le": "2026-08-25",
-        "dans_jours": 0,
-        "retard_jours": 6,
-        "du": true,
-        "comment": "Environ 50 ml. En hiver, quasiment rien : un cactus au repos, arrosé, pourrit. Reprendre progressivement en mars."
-      },
-      {
-        "type": "fertilisation",
-        "type_label": "Fertiliser",
-        "intervalle_jours": 60,
-        "calcul": [
-          {
-            "libelle": "base espece",
-            "valeur": "60 j"
-          }
-        ],
-        "source": "estime",
-        "dernier_le": null,
-        "due_le": "2026-10-30",
-        "dans_jours": 60,
-        "retard_jours": 0,
-        "du": false,
-        "comment": null
-      },
-      {
-        "type": "rempotage",
-        "type_label": "Rempoter",
-        "intervalle_jours": 1461,
-        "calcul": [
-          {
-            "libelle": "base espece",
-            "valeur": "48 mois"
-          }
-        ],
-        "source": "estime",
-        "dernier_le": null,
-        "due_le": "2030-08-31",
-        "dans_jours": 1461,
-        "retard_jours": 0,
-        "du": false,
-        "comment": null
-      }
-    ],
-    "journal": [
-      {
-        "id": 1019,
-        "type": "arrosage",
-        "type_label": "Arroser",
-        "date": "2026-08-11",
-        "note": "Un fond de verre, pas plus.",
-        "symptomes": [],
-        "mesures": null,
-        "photos": []
-      }
-    ]
-  },
-  {
-    "id": 4,
-    "cle": "pilea",
-    "nom": "Pilea",
+    "cle": "pilea-sugar",
+    "nom": "Pilea Sugar",
     "espece": "Pilea peperomioides",
     "nom_fr": "Pilea (plante à monnaie chinoise)",
     "piece": "Cuisine",
     "emplacement": "Rebord de fenêtre",
     "emplacement_lumiere": "Forte (soleil direct)",
     "photo": null,
-    "pot": "Terre cuite 12 cm",
+    "portrait": "exemples/pilea-sugar.webp",
+    "portrait_carte": "exemples/pilea-sugar.carte.webp",
+    "pot": "Ceramique vernissee 12 cm",
     "lumiere_badge": "☀️☀️ Vive indirecte · 🚫 soleil de midi",
     "lumiere_texte": "Lumière vive indirecte. Pas de soleil direct de midi.",
     "arrosage_comment": "Environ 200 ml. Laisser sécher les 2-3 premiers cm. Feuilles qui tombent = souvent trop d'eau, pas trop peu.",
@@ -482,7 +386,7 @@ const FIGEES = [
       {
         "type": "arrosage",
         "type_label": "Arroser",
-        "intervalle_jours": 5,
+        "intervalle_jours": 6,
         "calcul": [
           {
             "libelle": "base espece",
@@ -493,8 +397,8 @@ const FIGEES = [
             "valeur": "×0,78"
           },
           {
-            "libelle": "terre cuite",
-            "valeur": "×0,8"
+            "libelle": "ceramique vernissee",
+            "valeur": "×1,05"
           },
           {
             "libelle": "forte lumiere",
@@ -504,10 +408,10 @@ const FIGEES = [
         "source": "estime",
         "dernier_le": "2026-08-27",
         "etat": "ok",
-        "oublie_le": "2026-09-04",
+        "oublie_le": "2026-09-05",
         "jours_depuis": 4,
-        "due_le": "2026-09-01",
-        "dans_jours": 1,
+        "due_le": "2026-09-02",
+        "dans_jours": 2,
         "retard_jours": 0,
         "du": false,
         "comment": "Environ 200 ml. Laisser sécher les 2-3 premiers cm. Feuilles qui tombent = souvent trop d'eau, pas trop peu."
@@ -587,7 +491,7 @@ const FIGEES = [
     ],
     "journal": [
       {
-        "id": 1012,
+        "id": 1011,
         "type": "arrosage",
         "type_label": "Arroser",
         "date": "2026-08-27",
@@ -597,7 +501,7 @@ const FIGEES = [
         "photos": []
       },
       {
-        "id": 1011,
+        "id": 1010,
         "type": "observation",
         "type_label": "Observation",
         "date": "2026-08-23",
@@ -605,12 +509,12 @@ const FIGEES = [
         "symptomes": [],
         "mesures": {
           "hauteur_cm": 21,
-          "feuilles": 17
+          "feuilles": 12
         },
         "photos": []
       },
       {
-        "id": 1010,
+        "id": 1009,
         "type": "nettoyage",
         "type_label": "Nettoyer les feuilles",
         "date": "2026-07-29",
@@ -620,7 +524,7 @@ const FIGEES = [
         "photos": []
       },
       {
-        "id": 1009,
+        "id": 1008,
         "type": "observation",
         "type_label": "Observation",
         "date": "2026-06-29",
@@ -630,41 +534,193 @@ const FIGEES = [
         ],
         "mesures": {
           "hauteur_cm": 18,
-          "feuilles": 14
+          "feuilles": 9
         },
         "photos": []
       }
     ]
   },
   {
+    "id": 4,
+    "cle": "croton",
+    "nom": "Croton",
+    "espece": "Codiaeum variegatum",
+    "nom_fr": "Croton",
+    "piece": "Cuisine",
+    "emplacement": "Rebord de fenêtre",
+    "emplacement_lumiere": "Forte (soleil direct)",
+    "photo": null,
+    "portrait": "exemples/croton.webp",
+    "portrait_carte": "exemples/croton.carte.webp",
+    "pot": "Ceramique vernissee 14 cm",
+    "lumiere_badge": "☀️☀️ Lumière très vive · 🚫 ombre",
+    "lumiere_texte": "La fenêtre la plus lumineuse du logement, et le plus près possible de la vitre. Accepte quelques heures de soleil direct par jour, ce qui est même ce qui garantit ses couleurs. Trop sombre, il verdit entièrement puis perd ses feuilles — un croton vert est un croton mal placé.",
+    "arrosage_comment": "Environ 300 ml. Maintenir le substrat légèrement humide en permanence sans pour autant le détremper. Arroser dès que le premier centimètre de terre devient sec sous le doigt. Évacuer rapidement l'eau accumulée sous le pot après chaque arrosage. Un laisser-sécher trop prononcé provoque le flétrissement et la chute des feuilles du bas.",
+    "toxique_animaux": true,
+    "notes": null,
+    "soins": [
+      {
+        "type": "arrosage",
+        "type_label": "Arroser",
+        "intervalle_jours": 5,
+        "calcul": [
+          {
+            "libelle": "base espece",
+            "valeur": "6 j"
+          },
+          {
+            "libelle": "pot 14 cm",
+            "valeur": "×0,86"
+          },
+          {
+            "libelle": "ceramique vernissee",
+            "valeur": "×1,05"
+          },
+          {
+            "libelle": "forte lumiere",
+            "valeur": "×0,85"
+          }
+        ],
+        "source": "estime",
+        "dernier_le": "2026-08-28",
+        "etat": "ok",
+        "oublie_le": "2026-09-05",
+        "jours_depuis": 3,
+        "due_le": "2026-09-02",
+        "dans_jours": 2,
+        "retard_jours": 0,
+        "du": false,
+        "comment": "Environ 300 ml. Maintenir le substrat légèrement humide en permanence sans pour autant le détremper. Arroser dès que le premier centimètre de terre devient sec sous le doigt. Évacuer rapidement l'eau accumulée sous le pot après chaque arrosage. Un laisser-sécher trop prononcé provoque le flétrissement et la chute des feuilles du bas."
+      },
+      {
+        "type": "fertilisation",
+        "type_label": "Fertiliser",
+        "intervalle_jours": 21,
+        "calcul": [
+          {
+            "libelle": "base espece",
+            "valeur": "21 j"
+          }
+        ],
+        "source": "estime",
+        "dernier_le": null,
+        "due_le": "2026-09-21",
+        "dans_jours": 21,
+        "retard_jours": 0,
+        "du": false,
+        "comment": null
+      },
+      {
+        "type": "rotation",
+        "type_label": "Tourner",
+        "intervalle_jours": 14,
+        "calcul": [
+          {
+            "libelle": "base espece",
+            "valeur": "14 j"
+          }
+        ],
+        "source": "estime",
+        "dernier_le": null,
+        "due_le": "2026-09-14",
+        "dans_jours": 14,
+        "retard_jours": 0,
+        "du": false,
+        "comment": null
+      },
+      {
+        "type": "nettoyage",
+        "type_label": "Nettoyer les feuilles",
+        "intervalle_jours": 30,
+        "calcul": [
+          {
+            "libelle": "base espece",
+            "valeur": "30 j"
+          }
+        ],
+        "source": "estime",
+        "dernier_le": null,
+        "due_le": "2026-09-30",
+        "dans_jours": 30,
+        "retard_jours": 0,
+        "du": false,
+        "comment": null
+      },
+      {
+        "type": "rempotage",
+        "type_label": "Rempoter",
+        "intervalle_jours": 731,
+        "calcul": [
+          {
+            "libelle": "base espece",
+            "valeur": "24 mois"
+          }
+        ],
+        "source": "estime",
+        "dernier_le": null,
+        "due_le": "2028-08-31",
+        "dans_jours": 731,
+        "retard_jours": 0,
+        "du": false,
+        "comment": null
+      }
+    ],
+    "journal": [
+      {
+        "id": 1013,
+        "type": "arrosage",
+        "type_label": "Arroser",
+        "date": "2026-08-28",
+        "note": null,
+        "symptomes": [],
+        "mesures": null,
+        "photos": []
+      },
+      {
+        "id": 1012,
+        "type": "observation",
+        "type_label": "Observation",
+        "date": "2026-08-01",
+        "note": "Une feuille du bas a seche.",
+        "symptomes": [
+          "feuilles-seches"
+        ],
+        "mesures": null,
+        "photos": []
+      }
+    ]
+  },
+  {
     "id": 5,
-    "cle": "cactus-de-noel",
-    "nom": "Cactus de Noël",
-    "espece": "Schlumbergera spp.",
-    "nom_fr": "Cactus de Noël",
+    "cle": "pachira-gris",
+    "nom": "Pachira (pot gris et blanc)",
+    "espece": "Pachira aquatica",
+    "nom_fr": "Pachira (arbre à argent)",
     "piece": "Chambre",
     "emplacement": "Commode",
     "emplacement_lumiere": "Vive indirecte",
     "photo": null,
-    "pot": "Plastique 11 cm",
-    "lumiere_badge": "☀️☀️ Vive indirecte · 🚫 soleil brûlant",
-    "lumiere_texte": "Lumière vive indirecte, jamais de soleil direct brûlant qui rougit et marque ses segments. Pour qu'il fleurisse, il lui faut à l'automne des nuits longues (12 h d'obscurité) et fraîches — donc pas dans une pièce éclairée le soir.",
-    "arrosage_comment": "Environ 150 ml. Ce n'est PAS un cactus du désert, malgré son nom : il vient de la forêt tropicale brésilienne, où il pousse sur les arbres. Le traiter comme un cactus le tue. Laisser sécher le premier tiers du pot seulement, jamais la sécheresse totale. Segments fripés ou mous = il a soif.",
+    "portrait": "exemples/pachira-gris.webp",
+    "portrait_carte": "exemples/pachira-gris.carte.webp",
+    "pot": "Ceramique vernissee 18 cm",
+    "lumiere_badge": "☀️☀️ Vive indirecte",
+    "lumiere_texte": "Lumière vive indirecte. Elle tolère un peu de soleil direct doux, du matin ou de fin de journée, mais pas le plein soleil de midi. En faible lumière elle s'étiole et perd ses feuilles du bas.",
+    "arrosage_comment": "Environ 650 ml. Laisser sécher la moitié supérieure du pot. Son tronc stocke de l'eau : le sur-arrosage est de loin la première cause de mort — feuilles jaunes qui tombent, base du tronc qui ramollit. Vider impérativement le cache-pot après arrosage, l'eau qui stagne dessous ne se voit pas.",
     "toxique_animaux": false,
     "notes": null,
     "soins": [
       {
         "type": "arrosage",
         "type_label": "Arroser",
-        "intervalle_jours": 7,
+        "intervalle_jours": 12,
         "calcul": [
           {
             "libelle": "base espece",
-            "valeur": "10 j"
+            "valeur": "12 j"
           },
           {
-            "libelle": "pot 11 cm",
-            "valeur": "×0,75"
+            "libelle": "ceramique vernissee",
+            "valeur": "×1,05"
           },
           {
             "libelle": "lumiere vive",
@@ -672,15 +728,15 @@ const FIGEES = [
           }
         ],
         "source": "estime",
-        "dernier_le": "2026-08-22",
-        "etat": "a_verifier",
-        "oublie_le": "2026-09-02",
-        "jours_depuis": 9,
-        "due_le": "2026-08-29",
-        "dans_jours": 0,
-        "retard_jours": 2,
-        "du": true,
-        "comment": "Environ 150 ml. Ce n'est PAS un cactus du désert, malgré son nom : il vient de la forêt tropicale brésilienne, où il pousse sur les arbres. Le traiter comme un cactus le tue. Laisser sécher le premier tiers du pot seulement, jamais la sécheresse totale. Segments fripés ou mous = il a soif."
+        "dernier_le": "2026-08-26",
+        "etat": "ok",
+        "oublie_le": "2026-09-13",
+        "jours_depuis": 5,
+        "due_le": "2026-09-07",
+        "dans_jours": 7,
+        "retard_jours": 0,
+        "du": false,
+        "comment": "Environ 650 ml. Laisser sécher la moitié supérieure du pot. Son tronc stocke de l'eau : le sur-arrosage est de loin la première cause de mort — feuilles jaunes qui tombent, base du tronc qui ramollit. Vider impérativement le cache-pot après arrosage, l'eau qui stagne dessous ne se voit pas."
       },
       {
         "type": "fertilisation",
@@ -696,6 +752,144 @@ const FIGEES = [
         "dernier_le": null,
         "due_le": "2026-09-30",
         "dans_jours": 30,
+        "retard_jours": 0,
+        "du": false,
+        "comment": null
+      },
+      {
+        "type": "rotation",
+        "type_label": "Tourner",
+        "intervalle_jours": 14,
+        "calcul": [
+          {
+            "libelle": "base espece",
+            "valeur": "14 j"
+          }
+        ],
+        "source": "estime",
+        "dernier_le": null,
+        "due_le": "2026-09-14",
+        "dans_jours": 14,
+        "retard_jours": 0,
+        "du": false,
+        "comment": "À tourner : sans ça elle se penche franchement vers la fenêtre."
+      },
+      {
+        "type": "nettoyage",
+        "type_label": "Nettoyer les feuilles",
+        "intervalle_jours": 30,
+        "calcul": [
+          {
+            "libelle": "base espece",
+            "valeur": "30 j"
+          }
+        ],
+        "source": "estime",
+        "dernier_le": null,
+        "due_le": "2026-09-30",
+        "dans_jours": 30,
+        "retard_jours": 0,
+        "du": false,
+        "comment": null
+      },
+      {
+        "type": "rempotage",
+        "type_label": "Rempoter",
+        "intervalle_jours": 731,
+        "calcul": [
+          {
+            "libelle": "base espece",
+            "valeur": "24 mois"
+          }
+        ],
+        "source": "estime",
+        "dernier_le": null,
+        "due_le": "2028-08-31",
+        "dans_jours": 731,
+        "retard_jours": 0,
+        "du": false,
+        "comment": null
+      }
+    ],
+    "journal": [
+      {
+        "id": 1014,
+        "type": "arrosage",
+        "type_label": "Arroser",
+        "date": "2026-08-26",
+        "note": null,
+        "symptomes": [],
+        "mesures": null,
+        "photos": []
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "cle": "zz-plant",
+    "nom": "ZZ plant",
+    "espece": "Zamioculcas zamiifolia",
+    "nom_fr": "ZZ (plante ZZ)",
+    "piece": "Chambre",
+    "emplacement": "Commode",
+    "emplacement_lumiere": "Vive indirecte",
+    "photo": null,
+    "portrait": "exemples/zz-plant.webp",
+    "portrait_carte": "exemples/zz-plant.carte.webp",
+    "pot": "Ceramique vernissee 11 cm",
+    "lumiere_badge": "🌘 Tout accepte, même l'ombre · 🚫 plein soleil direct",
+    "lumiere_texte": "Indifférent : de la lumière vive indirecte à l'ombre franche. Évite seulement le plein soleil direct.",
+    "arrosage_comment": "Environ 100 ml. Sécher complètement entre deux arrosages. Ses rhizomes stockent l'eau : l'oubli ne lui fait rien, l'excès le tue.",
+    "toxique_animaux": true,
+    "notes": null,
+    "soins": [
+      {
+        "type": "arrosage",
+        "type_label": "Arroser",
+        "intervalle_jours": 16,
+        "calcul": [
+          {
+            "libelle": "base espece",
+            "valeur": "21 j"
+          },
+          {
+            "libelle": "pot 11 cm",
+            "valeur": "×0,75"
+          },
+          {
+            "libelle": "ceramique vernissee",
+            "valeur": "×1,05"
+          },
+          {
+            "libelle": "lumiere vive",
+            "valeur": "×0,95"
+          }
+        ],
+        "source": "estime",
+        "dernier_le": "2026-08-19",
+        "etat": "ok",
+        "oublie_le": "2026-09-12",
+        "jours_depuis": 12,
+        "due_le": "2026-09-04",
+        "dans_jours": 4,
+        "retard_jours": 0,
+        "du": false,
+        "comment": "Environ 100 ml. Sécher complètement entre deux arrosages. Ses rhizomes stockent l'eau : l'oubli ne lui fait rien, l'excès le tue."
+      },
+      {
+        "type": "fertilisation",
+        "type_label": "Fertiliser",
+        "intervalle_jours": 60,
+        "calcul": [
+          {
+            "libelle": "base espece",
+            "valeur": "60 j"
+          }
+        ],
+        "source": "estime",
+        "dernier_le": null,
+        "due_le": "2026-10-30",
+        "dans_jours": 60,
         "retard_jours": 0,
         "du": false,
         "comment": null
@@ -734,7 +928,7 @@ const FIGEES = [
         "dans_jours": 1096,
         "retard_jours": 0,
         "du": false,
-        "comment": "Il fleurit mieux à l'étroit. Jamais pendant la floraison."
+        "comment": null
       }
     ],
     "journal": [
@@ -742,7 +936,7 @@ const FIGEES = [
         "id": 1016,
         "type": "arrosage",
         "type_label": "Arroser",
-        "date": "2026-08-22",
+        "date": "2026-08-19",
         "note": null,
         "symptomes": [],
         "mesures": null,
@@ -750,165 +944,11 @@ const FIGEES = [
       },
       {
         "id": 1015,
-        "type": "observation",
-        "type_label": "Observation",
-        "date": "2026-08-01",
-        "note": "Bouts de segments un peu rouges — trop de soleil ?",
-        "symptomes": [
-          "taches"
-        ],
-        "mesures": null,
-        "photos": []
-      }
-    ]
-  },
-  {
-    "id": 6,
-    "cle": "fittonia",
-    "nom": "Fittonia rouge",
-    "espece": "Fittonia albivenis",
-    "nom_fr": "Fittonia (plante mosaïque)",
-    "piece": "Bureau",
-    "emplacement": "Étagère",
-    "emplacement_lumiere": "Moyenne",
-    "photo": null,
-    "pot": "Plastique 9 cm",
-    "lumiere_badge": "☀️ Moyenne à vive · 🚫 soleil direct",
-    "lumiere_texte": "Lumière moyenne à vive indirecte, JAMAIS de soleil direct : il grille les feuilles et fait pâlir les nervures qui font tout son intérêt. Un coin de pièce clair, en retrait de la fenêtre, lui va mieux qu'un rebord.",
-    "arrosage_comment": "Environ 100 ml. Substrat toujours légèrement humide, jamais sec. C'est la plus assoiffée de la maison. Elle s'effondre d'un bloc quand elle a soif et se relève en deux heures — c'est spectaculaire, mais chaque épisode l'abîme : s'en servir comme signal d'alarme, pas comme méthode. Elle aime l'air humide, donc mal le chauffage en hiver.",
-    "toxique_animaux": false,
-    "notes": null,
-    "soins": [
-      {
         "type": "arrosage",
         "type_label": "Arroser",
-        "intervalle_jours": 3,
-        "calcul": [
-          {
-            "libelle": "base espece",
-            "valeur": "4 j"
-          },
-          {
-            "libelle": "pot 9 cm",
-            "valeur": "×0,75"
-          }
-        ],
-        "source": "estime",
-        "dernier_le": "2026-08-22",
-        "etat": "oublie",
-        "oublie_le": "2026-08-27",
-        "jours_depuis": 9,
-        "due_le": "2026-08-25",
-        "dans_jours": 0,
-        "retard_jours": 6,
-        "du": true,
-        "comment": "Environ 100 ml. Substrat toujours légèrement humide, jamais sec. C'est la plus assoiffée de la maison. Elle s'effondre d'un bloc quand elle a soif et se relève en deux heures — c'est spectaculaire, mais chaque épisode l'abîme : s'en servir comme signal d'alarme, pas comme méthode. Elle aime l'air humide, donc mal le chauffage en hiver."
-      },
-      {
-        "type": "fertilisation",
-        "type_label": "Fertiliser",
-        "intervalle_jours": 28,
-        "calcul": [
-          {
-            "libelle": "base espece",
-            "valeur": "28 j"
-          }
-        ],
-        "source": "estime",
-        "dernier_le": null,
-        "due_le": "2026-09-28",
-        "dans_jours": 28,
-        "retard_jours": 0,
-        "du": false,
-        "comment": null
-      },
-      {
-        "type": "rotation",
-        "type_label": "Tourner",
-        "intervalle_jours": 14,
-        "calcul": [
-          {
-            "libelle": "base espece",
-            "valeur": "14 j"
-          }
-        ],
-        "source": "estime",
-        "dernier_le": null,
-        "due_le": "2026-09-14",
-        "dans_jours": 14,
-        "retard_jours": 0,
-        "du": false,
-        "comment": null
-      },
-      {
-        "type": "nettoyage",
-        "type_label": "Nettoyer les feuilles",
-        "intervalle_jours": 30,
-        "calcul": [
-          {
-            "libelle": "base espece",
-            "valeur": "30 j"
-          }
-        ],
-        "source": "estime",
-        "dernier_le": null,
-        "due_le": "2026-09-30",
-        "dans_jours": 30,
-        "retard_jours": 0,
-        "du": false,
-        "comment": null
-      },
-      {
-        "type": "rempotage",
-        "type_label": "Rempoter",
-        "intervalle_jours": 548,
-        "calcul": [
-          {
-            "libelle": "base espece",
-            "valeur": "18 mois"
-          }
-        ],
-        "source": "estime",
-        "dernier_le": null,
-        "due_le": "2028-03-01",
-        "dans_jours": 548,
-        "retard_jours": 0,
-        "du": false,
-        "comment": null
-      }
-    ],
-    "journal": [
-      {
-        "id": 1008,
-        "type": "arrosage",
-        "type_label": "Arroser",
-        "date": "2026-08-22",
-        "note": null,
+        "date": "2026-07-17",
+        "note": "Un mois sans rien, elle va tres bien.",
         "symptomes": [],
-        "mesures": null,
-        "photos": []
-      },
-      {
-        "id": 1007,
-        "type": "arrosage",
-        "type_label": "Arroser",
-        "date": "2026-08-10",
-        "note": "Retombee molle avant que j'y pense.",
-        "symptomes": [
-          "feuilles-seches"
-        ],
-        "mesures": null,
-        "photos": []
-      },
-      {
-        "id": 1006,
-        "type": "observation",
-        "type_label": "Observation",
-        "date": "2026-07-28",
-        "note": "Elle boude des qu'on oublie un jour.",
-        "symptomes": [
-          "feuilles-seches"
-        ],
         "mesures": null,
         "photos": []
       }
@@ -916,15 +956,17 @@ const FIGEES = [
   },
   {
     "id": 7,
-    "cle": "fougere",
-    "nom": "Fougère nid d’oiseau",
+    "cle": "fougere-crispy-wave",
+    "nom": "Fougère Crispy Wave",
     "espece": "Asplenium nidus",
     "nom_fr": "Fougère nid d'oiseau",
     "piece": "Salle de bain",
     "emplacement": "Étagère du haut",
     "emplacement_lumiere": "Faible",
     "photo": null,
-    "pot": "Plastique 13 cm",
+    "portrait": "exemples/fougere-crispy-wave.webp",
+    "portrait_carte": "exemples/fougere-crispy-wave.carte.webp",
+    "pot": "Ceramique vernissee 13 cm",
     "lumiere_badge": "☀️ Moyenne · 🌘 faible tolérée · 🚫 soleil direct",
     "lumiere_texte": "Lumière moyenne indirecte. Elle vit sous la canopée dans la nature : le soleil direct brûle ses frondes en quelques jours. Elle supporte bien un coin sombre.",
     "arrosage_comment": "Environ 300 ml. Arroser le terreau AUTOUR de la rosette, jamais dans le cœur : l'eau y stagne et fait pourrir la couronne, ce dont la plante ne se remet pas. Garder légèrement humide, ne jamais laisser sécher complètement.",
@@ -943,6 +985,10 @@ const FIGEES = [
           {
             "libelle": "pot 13 cm",
             "valeur": "×0,82"
+          },
+          {
+            "libelle": "ceramique vernissee",
+            "valeur": "×1,05"
           },
           {
             "libelle": "faible lumiere",
@@ -1035,7 +1081,7 @@ const FIGEES = [
     ],
     "journal": [
       {
-        "id": 1021,
+        "id": 1018,
         "type": "arrosage",
         "type_label": "Arroser",
         "date": "2026-08-26",
@@ -1045,7 +1091,7 @@ const FIGEES = [
         "photos": []
       },
       {
-        "id": 1020,
+        "id": 1017,
         "type": "observation",
         "type_label": "Observation",
         "date": "2026-08-16",
@@ -1053,134 +1099,6 @@ const FIGEES = [
         "symptomes": [
           "feuilles-jaunes"
         ],
-        "mesures": null,
-        "photos": []
-      }
-    ]
-  },
-  {
-    "id": 8,
-    "cle": "sansevieria",
-    "nom": "Langue de belle-mère",
-    "espece": "Dracaena trifasciata",
-    "nom_fr": "Sansevieria (langue de belle-mère)",
-    "piece": "Salle de bain",
-    "emplacement": "Étagère du haut",
-    "emplacement_lumiere": "Faible",
-    "photo": null,
-    "pot": "Ceramique vernissee 15 cm",
-    "lumiere_badge": "🌘 Tout accepte, même l'ombre",
-    "lumiere_texte": "Tout accepte, de la fenêtre sud au couloir sombre. Pousse plus vite en lumière vive, survit très bien en faible lumière. Le meilleur choix pour un coin sans fenêtre.",
-    "arrosage_comment": "Environ 300 ml. Le pot doit être COMPLÈTEMENT sec, de haut en bas, avant d'arroser. En cas de doute, attendre une semaine de plus. Ne jamais verser au centre de la rosette : l'eau y stagne et fait pourrir la base. C'est la plante qu'on tue le plus souvent par excès de zèle.",
-    "toxique_animaux": true,
-    "notes": null,
-    "soins": [
-      {
-        "type": "arrosage",
-        "type_label": "Arroser",
-        "intervalle_jours": 25,
-        "calcul": [
-          {
-            "libelle": "base espece",
-            "valeur": "21 j"
-          },
-          {
-            "libelle": "pot 15 cm",
-            "valeur": "×0,9"
-          },
-          {
-            "libelle": "ceramique vernissee",
-            "valeur": "×1,05"
-          },
-          {
-            "libelle": "faible lumiere",
-            "valeur": "×1,25"
-          }
-        ],
-        "source": "estime",
-        "dernier_le": "2026-08-19",
-        "etat": "ok",
-        "oublie_le": "2026-09-26",
-        "jours_depuis": 12,
-        "due_le": "2026-09-13",
-        "dans_jours": 13,
-        "retard_jours": 0,
-        "du": false,
-        "comment": "Environ 300 ml. Le pot doit être COMPLÈTEMENT sec, de haut en bas, avant d'arroser. En cas de doute, attendre une semaine de plus. Ne jamais verser au centre de la rosette : l'eau y stagne et fait pourrir la base. C'est la plante qu'on tue le plus souvent par excès de zèle."
-      },
-      {
-        "type": "fertilisation",
-        "type_label": "Fertiliser",
-        "intervalle_jours": 60,
-        "calcul": [
-          {
-            "libelle": "base espece",
-            "valeur": "60 j"
-          }
-        ],
-        "source": "estime",
-        "dernier_le": null,
-        "due_le": "2026-10-30",
-        "dans_jours": 60,
-        "retard_jours": 0,
-        "du": false,
-        "comment": null
-      },
-      {
-        "type": "rotation",
-        "type_label": "Tourner",
-        "intervalle_jours": 14,
-        "calcul": [
-          {
-            "libelle": "base espece",
-            "valeur": "14 j"
-          }
-        ],
-        "source": "estime",
-        "dernier_le": null,
-        "due_le": "2026-09-14",
-        "dans_jours": 14,
-        "retard_jours": 0,
-        "du": false,
-        "comment": null
-      },
-      {
-        "type": "rempotage",
-        "type_label": "Rempoter",
-        "intervalle_jours": 1461,
-        "calcul": [
-          {
-            "libelle": "base espece",
-            "valeur": "48 mois"
-          }
-        ],
-        "source": "estime",
-        "dernier_le": null,
-        "due_le": "2030-08-31",
-        "dans_jours": 1461,
-        "retard_jours": 0,
-        "du": false,
-        "comment": "Très rare. Elle aime être à l'étroit."
-      }
-    ],
-    "journal": [
-      {
-        "id": 1014,
-        "type": "arrosage",
-        "type_label": "Arroser",
-        "date": "2026-08-19",
-        "note": null,
-        "symptomes": [],
-        "mesures": null,
-        "photos": []
-      },
-      {
-        "id": 1013,
-        "type": "arrosage",
-        "type_label": "Arroser",
-        "date": "2026-07-17",
-        "note": "Un mois et demi sans rien, elle va tres bien.",
-        "symptomes": [],
         "mesures": null,
         "photos": []
       }

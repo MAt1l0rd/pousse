@@ -84,7 +84,7 @@ export async function plantes(vue = 'moi') {
   return faux.map(p => {
     const prochain = p.soins.slice().sort((a, b) => a.due_le.localeCompare(b.due_le))[0];
     return {
-      id: p.id, cle: p.cle, nom: p.nom, espece: p.espece, photo: p.photo, portrait: p.portrait || null, portrait_carte: p.portrait || null,
+      id: p.id, cle: p.cle, nom: p.nom, espece: p.espece, photo: p.photo, portrait: p.portrait || null, portrait_carte: p.portrait_carte || p.portrait || null,
       piece: p.piece, emplacement: p.emplacement, lumiere_badge: p.lumiere_badge,
       prochain: prochain && {
         type: prochain.type, type_label: prochain.type_label, due_le: prochain.due_le,
@@ -207,13 +207,13 @@ export async function portraitEnvoyer(planteId, fichier) {
     return http(`/api/plantes/${planteId}/portrait`, { method: 'POST', body: corps });
   }
   const portrait = URL.createObjectURL(fichier);
-  parId(planteId).portrait = portrait;
+  Object.assign(parId(planteId), { portrait, portrait_carte: portrait });
   return { ok: true, portrait };
 }
 
 export async function portraitRetirer(planteId) {
   if (!MOCK) return http(`/api/plantes/${planteId}/portrait`, { method: 'DELETE' });
-  parId(planteId).portrait = null;
+  Object.assign(parId(planteId), { portrait: null, portrait_carte: null });
   return { ok: true };
 }
 

@@ -41,6 +41,8 @@ PHOTOS = WEB / "photos"
 JOURNAL_PHOTOS = db.DB_PATH.parent / "journal"
 # Portraits detoures : dans le volume, comme le journal (donc sauvegardes avec lui).
 PORTRAITS = db.DB_PATH.parent / "portraits"
+# Les photos des plantes d'exemple : dans web/, donc visibles aussi dans la demo.
+EXEMPLES = "exemples/"
 # Une plante oubliee n'est renotifiee qu'apres ce delai : un rappel repete
 # chaque matin finit ignore, comme l'ancien digest.
 RAPPEL_PAUSE_JOURS = 4
@@ -420,6 +422,8 @@ def _portrait(row, suffixe: str = "webp") -> str | None:
     p = row["portrait"] if "portrait" in row.keys() else None
     if not p:
         return None
+    if p.startswith(EXEMPLES):  # livre avec le depot, servi depuis web/
+        return "/" + p.removesuffix("webp") + suffixe
     derive = f"{Path(p).stem}.{suffixe}"
     return f"/portraits/{derive}" if (PORTRAITS / derive).is_file() else f"/portraits/{p}"
 
@@ -1259,7 +1263,7 @@ async def poser_portrait(plante_id: int, photo: UploadFile = File(...)):
         _poser_derives(nom)
         ancien = row["portrait"]
         db.definir_portrait(con, plante_id, nom)
-        if ancien:
+        if ancien and not ancien.startswith(EXEMPLES):
             souche = Path(ancien).stem
             for perime in (ancien, f"{souche}.webp", f"{souche}.carte.webp"):
                 (PORTRAITS / perime).unlink(missing_ok=True)

@@ -50,6 +50,8 @@ The first plants are examples. Ask for theirs in plain words: which plant, which
 - `emplacements`: one entry per spot. `orientation` is `nord`, `sud`, `est` or `ouest`; `distance_m` is the distance to the window.
 - `plantes`: one entry per plant. `espece` must be a key that exists under `especes`, `emplacement` a key from `emplacements`. `pot_matiere` is `terre_cuite`, `plastique`, `ceramique`, `metal` or `suspendu`. `arrose_il_y_a` is the number of days since the last watering.
 
+`portrait` is optional and only used by the examples. Leave it out: a new plant shows a drawing until the person adds a photo with a transparent background, in the app, under *Modifier*.
+
 Remove the examples and give each new plant a new `cle`. Keep at least one plant in the list. If a species is missing, add it by copying the closest one, and tell them its values are your estimate.
 
 Stop the app and start it again. **Check:** `/api/health` counts the right number of plants. A plant with an unknown species is skipped.

@@ -2,9 +2,9 @@
 
 Tells you which plant needs what today. Pousse keeps your indoor plants in one place and works out the watering dates from the species, the pot, the light and the season. You host it yourself, and your data stays with you.
 
-![Two screens of Pousse: what to do today, and one plant with its care schedule](app.webp)
+![Three screens of Pousse: what to do today, one plant up close, and the plants of each room](app.webp)
 
-*Example plants. The app is in French.*
+*My own plants, in made-up rooms. The app is in French.*
 
 ## Let an AI set it up
 
@@ -19,7 +19,7 @@ It asks before installing anything, and leaves passwords and keys to you.
 
 ## Try it in one minute
 
-No server, no key, made-up plants. You need Python 3.
+No server, no key, seven example plants. You need Python 3.
 
 ```bash
 git clone https://github.com/MAt1l0rd/pousse.git
@@ -28,6 +28,8 @@ python3 -m http.server 8000
 ```
 
 Open <http://localhost:8000/?mock>.
+
+<img src="demo.webp" width="300" alt="Scrolling through the plants, opening one, then swiping to the next">
 
 ## Use it for real
 
