@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#2B5A3B"/><stop offset=".5" stop-color="#173523"/><stop offset="1" stop-color="#0A1710"/></radialGradient>
+  <radialGradient id="lueur" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#EAF7E2" stop-opacity=".22"/><stop offset="1" stop-color="#EAF7E2" stop-opacity="0"/></radialGradient>
+  <linearGradient id="l1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#57A468"/><stop offset="1" stop-color="#A4DE9C"/></linearGradient>
+  <linearGradient id="l2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#35774B"/><stop offset="1" stop-color="#6DBB76"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ECF3E7" stop-opacity=".22"/><stop offset="1" stop-color="#ECF3E7" stop-opacity=".06"/></linearGradient>
+  <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A4030"/><stop offset="1" stop-color="#3A2A1F"/></linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<circle cx="256" cy="220" r="210" fill="url(#lueur)"/>
+<path d="M256 322 C 256 284, 250 244, 258 200" fill="none" stroke="#57A468" stroke-width="11" stroke-linecap="round"/>
+<path d="M258 236 C 280 174, 330 142, 388 140 C 384 198, 334 240, 258 236 Z" fill="url(#l1)"/>
+<path d="M262 232 C 296 206, 330 178, 372 152" fill="none" stroke="#D6F0CD" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+<path d="M254 266 C 230 214, 180 192, 124 198 C 136 252, 188 276, 254 266 Z" fill="url(#l2)"/>
+<path d="M250 262 C 214 246, 178 226, 140 206" fill="none" stroke="#D6F0CD" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>
+<path d="M258 202 C 248 162, 262 128, 288 110 C 296 142, 284 178, 258 202 Z" fill="#8FD48A"/>
+<!-- pot de verre -->
+<path d="M150 318 H362 L355 352 H157 Z" fill="url(#soil)"/>
+<path d="M146 302 H366 L350 404 Q347 422 330 422 H182 Q165 422 162 404 Z" fill="url(#glass)" stroke="#D6EED0" stroke-opacity=".38" stroke-width="4"/>
+<rect x="134" y="288" width="244" height="24" rx="12" fill="#ECF3E7" fill-opacity=".16" stroke="#D6EED0" stroke-opacity=".45" stroke-width="3"/>
+<path d="M172 324 L184 398" stroke="#ECF3E7" stroke-opacity=".4" stroke-width="9" stroke-linecap="round"/>
+<g transform="translate(150 128)">
+  <path d="M0 -30 C 11 -12, 20 -1, 20 11 A 20 20 0 0 1 -20 11 C -20 -1, -11 -12, 0 -30 Z" fill="#E9B44C"/>
+  <path d="M-9 8 A 10 10 0 0 0 -2 18" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+</g>
+</svg>

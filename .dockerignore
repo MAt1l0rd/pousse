@@ -1,0 +1,14 @@
+**/.DS_Store
+**/__pycache__/
+
+# Jamais dans l'image : secrets, donnees, outils de developpement.
+.env
+.env.*
+.git/
+data/
+.venv/
+.pytest_cache/
+.ruff_cache/
+tests/
+tools/
+docs/

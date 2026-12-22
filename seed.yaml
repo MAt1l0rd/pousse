@@ -1,0 +1,1670 @@
+# ═══════════════════════════════════════════════════════════════════
+# POUSSE — données de référence et inventaire
+#
+# Ce fichier est la SOURCE DE VÉRITÉ de l'inventaire. Il est versionné
+# dans git, éditable à la main, et resynchronisé en base à chaque
+# démarrage du conteneur (upsert par clé). L'historique des soins, lui,
+# vit en base et n'est jamais écrasé.
+#
+# base_jours : intervalle d'arrosage en ÉTÉ, pour la condition de
+# RÉFÉRENCE = pot plastique 18 cm, drainage OK, lumière moyenne,
+# intérieur ~21 degrés. Les facteurs (saison, pot, lumière) partent
+# de là et corrigent. Voir api/moteur.py.
+# ═══════════════════════════════════════════════════════════════════
+
+especes:
+
+  monstera-deliciosa:
+    dessin_proche: monstera-adansonii
+    lumiere_niveau: 2
+    lumiere_label: "Vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️☀️ Vive indirecte · 🚫 soleil direct"
+    nom_fr: Monstera
+    nom_latin: Monstera deliciosa
+    arrosage:
+      base_jours: 9
+      hiver_facteur: 1.6
+      min_jours: 5
+      max_jours: 30
+      volume_ratio: 0.25
+      comment: >-
+        Attendre que les 3-4 premiers cm de terreau soient secs au doigt.
+        Arroser par le haut, lentement, jusqu'à ce que l'eau s'écoule par
+        le fond, puis vider la soucoupe après 20 min. Ne jamais laisser
+        tremper : les racines pourrissent avant que les feuilles ne le disent.
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 24, comment: "Tous les 2 ans, pot +5 cm. Prévoir un tuteur mousse si elle grimpe."}
+    lumiere_texte: >-
+      Lumière vive mais indirecte : à 1-2 m d'une fenêtre sud, ou juste à côté
+      d'une fenêtre est/ouest. Le soleil direct de midi brûle les feuilles.
+      Trop sombre = pas de fenestrations (les trous caractéristiques).
+    toxique_animaux: true
+
+  epipremnum-aureum:
+    dessin_proche: monstera-adansonii
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne"
+    lumiere_ombre_ok: true
+    lumiere_badge: "☀️ Moyenne · 🌘 faible tolérée"
+    nom_fr: Pothos
+    nom_latin: Epipremnum aureum
+    arrosage:
+      base_jours: 8
+      hiver_facteur: 1.5
+      min_jours: 5
+      max_jours: 25
+      volume_ratio: 0.25
+      comment: >-
+        Laisser sécher la moitié supérieure du pot. Le pothos DIT quand il a
+        soif : les feuilles molissent et retombent, et se redressent en
+        quelques heures après arrosage. En cas de doute, attendre un jour.
+    fertilisation: {base_jours: 28}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+      Très tolérant : de la lumière vive indirecte jusqu'à un coin sombre.
+      Mais un pothos panaché (jaune/blanc) perd sa panachure en faible lumière
+      et redevient vert. Si tu tiens aux marbrures, rapproche-le d'une fenêtre.
+    toxique_animaux: true
+
+  scindapsus-pictus:
+    dessin_proche: monstera-adansonii
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne"
+    lumiere_ombre_ok: true
+    lumiere_badge: "☀️ Moyenne · 🌘 faible tolérée"
+    nom_fr: Scindapsus
+    nom_latin: Scindapsus pictus
+    arrosage: {base_jours: 10, hiver_facteur: 1.6, min_jours: 6, max_jours: 28, volume_ratio: 0.22,
+      comment: "Laisser sécher la moitié du pot. Feuilles qui s'enroulent légèrement = il est temps."}
+    fertilisation: {base_jours: 28}
+    rempotage: {base_mois: 24}
+    lumiere_texte: "Lumière moyenne à vive indirecte. Supporte l'ombre, mais les taches argentées pâlissent."
+    toxique_animaux: true
+
+  philodendron-hederaceum:
+    dessin_proche: monstera-adansonii
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne à vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Moyenne à vive · 🚫 soleil direct"
+    nom_fr: Philodendron grimpant
+    nom_latin: Philodendron hederaceum
+    arrosage: {base_jours: 9, hiver_facteur: 1.5, min_jours: 5, max_jours: 24, volume_ratio: 0.25,
+      comment: "Laisser sécher les 2-3 premiers cm. Arroser par le haut jusqu'à écoulement."}
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 24}
+    lumiere_texte: "Lumière moyenne à vive indirecte. Fenêtre est/ouest idéale. Jamais de soleil direct prolongé."
+    toxique_animaux: true
+
+  ficus-lyrata:
+    dessin_proche: pachira-aquatica
+    lumiere_niveau: 2
+    lumiere_label: "Vive, très exigeant"
+    lumiere_ombre_ok: false
+    lumiere_badge: "☀️☀️ Vive, très exigeant"
+    nom_fr: Figuier lyre
+    nom_latin: Ficus lyrata
+    arrosage:
+      base_jours: 8
+      hiver_facteur: 1.7
+      min_jours: 5
+      max_jours: 28
+      volume_ratio: 0.22
+      comment: >-
+        Laisser sécher les 4-5 premiers cm. Arroser abondamment d'un coup,
+        puis plus rien jusqu'au prochain seuil : les petits arrosages fréquents
+        sont ce qui le tue. Il DÉTESTE être déplacé et les courants d'air froid
+        (portes, fenêtres en hiver) : taches brunes et chute des feuilles.
+    fertilisation: {base_jours: 21}
+    nettoyage: {base_jours: 21, comment: "Grandes feuilles = beaucoup de poussière. Chiffon humide, une feuille à la fois."}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+      Le plus exigeant des plantes à feuillage : il lui faut une fenêtre sud ou
+      ouest à moins d'1 m, ou beaucoup de lumière vive indirecte. En dessous,
+      il perd ses feuilles du bas et ne s'en remet pas vraiment.
+    toxique_animaux: true
+
+  ficus-elastica:
+    dessin_proche: pachira-aquatica
+    lumiere_niveau: 2
+    lumiere_label: "Vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_badge: "☀️☀️ Vive indirecte"
+    nom_fr: Caoutchouc
+    nom_latin: Ficus elastica
+    arrosage: {base_jours: 10, hiver_facteur: 1.7, min_jours: 6, max_jours: 30, volume_ratio: 0.22,
+      comment: "Laisser sécher la moitié supérieure. Moins d'eau vaut mieux que trop : feuilles jaunes du bas = excès."}
+    fertilisation: {base_jours: 28}
+    nettoyage: {base_jours: 21}
+    rempotage: {base_mois: 30}
+    lumiere_texte: "Lumière vive indirecte. Tolère un peu de soleil direct le matin. Les variétés panachées en demandent plus."
+    toxique_animaux: true
+
+  ficus-benjamina:
+    dessin_proche: pachira-aquatica
+    lumiere_niveau: 2
+    lumiere_label: "Vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_badge: "☀️☀️ Vive indirecte"
+    nom_fr: Ficus benjamina
+    nom_latin: Ficus benjamina
+    arrosage: {base_jours: 9, hiver_facteur: 1.6, min_jours: 5, max_jours: 26, volume_ratio: 0.22,
+      comment: "Laisser sécher les 3 premiers cm. Il perd des feuilles au moindre changement : c'est normal, pas une urgence."}
+    fertilisation: {base_jours: 28}
+    nettoyage: {base_jours: 30}
+    rempotage: {base_mois: 30}
+    lumiere_texte: "Lumière vive indirecte, constante. Il n'aime pas être déplacé : choisis sa place et n'y touche plus."
+    toxique_animaux: true
+
+  dracaena-trifasciata:
+    dessin_proche: dracaena-trifasciata
+    lumiere_niveau: 0
+    lumiere_label: "Tout accepte, même l'ombre"
+    lumiere_ombre_ok: true
+    lumiere_badge: "🌘 Tout accepte, même l'ombre"
+    nom_fr: Sansevieria (langue de belle-mère)
+    nom_latin: Dracaena trifasciata
+    arrosage:
+      base_jours: 21
+      hiver_facteur: 2.0
+      min_jours: 12
+      max_jours: 60
+      volume_ratio: 0.18
+      comment: >-
+        Le pot doit être COMPLÈTEMENT sec, de haut en bas, avant d'arroser.
+        En cas de doute, attendre une semaine de plus. Ne jamais verser au
+        centre de la rosette : l'eau y stagne et fait pourrir la base.
+        C'est la plante qu'on tue le plus souvent par excès de zèle.
+    fertilisation: {base_jours: 60}
+    sans: [nettoyage]
+    rempotage: {base_mois: 48, comment: "Très rare. Elle aime être à l'étroit."}
+    lumiere_texte: >-
+      Tout accepte, de la fenêtre sud au couloir sombre. Pousse plus vite en
+      lumière vive, survit très bien en faible lumière. Le meilleur choix pour
+      un coin sans fenêtre.
+    toxique_animaux: true
+
+  zamioculcas-zamiifolia:
+    dessin_proche: dracaena-trifasciata
+    lumiere_niveau: 0
+    lumiere_label: "Tout accepte, même l'ombre"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "plein soleil direct"
+    lumiere_badge: "🌘 Tout accepte, même l'ombre · 🚫 plein soleil direct"
+    nom_fr: ZZ (plante ZZ)
+    nom_latin: Zamioculcas zamiifolia
+    arrosage: {base_jours: 21, hiver_facteur: 1.9, min_jours: 12, max_jours: 55, volume_ratio: 0.18,
+      comment: "Sécher complètement entre deux arrosages. Ses rhizomes stockent l'eau : l'oubli ne lui fait rien, l'excès le tue."}
+    fertilisation: {base_jours: 60}
+    sans: [nettoyage]
+    rempotage: {base_mois: 36}
+    lumiere_texte: "Indifférent : de la lumière vive indirecte à l'ombre franche. Évite seulement le plein soleil direct."
+    toxique_animaux: true
+
+  goeppertia:
+    dessin_proche: asplenium-nidus
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Moyenne · 🚫 soleil direct"
+    nom_fr: Calathea
+    nom_latin: Goeppertia spp.
+    arrosage:
+      base_jours: 5
+      hiver_facteur: 1.3
+      min_jours: 3
+      max_jours: 14
+      volume_ratio: 0.25
+      comment: >-
+        Substrat légèrement humide en permanence, jamais détrempé ni jamais
+        sec. Eau NON CALCAIRE impérative : eau filtrée, de pluie, ou du robinet
+        laissée 24 h à l'air. Le calcaire fait brunir les bords des feuilles,
+        et c'est irréversible.
+    fertilisation: {base_jours: 28}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+      Lumière moyenne, JAMAIS de soleil direct : il décolore les motifs qui
+      font tout son intérêt. Un coin de pièce bien éclairé mais retiré de la
+      fenêtre lui va mieux qu'un rebord.
+    toxique_animaux: false
+
+  maranta-leuconeura:
+    dessin_proche: fittonia
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Moyenne · 🚫 soleil direct"
+    nom_fr: Maranta
+    nom_latin: Maranta leuconeura
+    arrosage: {base_jours: 5, hiver_facteur: 1.3, min_jours: 3, max_jours: 14, volume_ratio: 0.25,
+      comment: "Toujours légèrement humide. Eau non calcaire, comme le calathea. Aime l'air humide."}
+    fertilisation: {base_jours: 28}
+    rempotage: {base_mois: 24}
+    lumiere_texte: "Lumière moyenne indirecte. Le soleil direct brûle ses motifs. Elle replie ses feuilles la nuit, c'est normal."
+    toxique_animaux: false
+
+  spathiphyllum:
+    dessin_proche: asplenium-nidus
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Moyenne · 🌘 faible tolérée · 🚫 soleil direct"
+    nom_fr: Spathiphyllum (fleur de lune)
+    nom_latin: Spathiphyllum wallisii
+    arrosage:
+      base_jours: 6
+      hiver_facteur: 1.4
+      min_jours: 4
+      max_jours: 16
+      volume_ratio: 0.28
+      comment: >-
+        Il prévient : les feuilles retombent d'un bloc quand il a soif, et se
+        redressent en 2 h après arrosage. Utile comme signal, mais ne pas en
+        faire une habitude, chaque épisode l'abîme un peu.
+    fertilisation: {base_jours: 28}
+    rempotage: {base_mois: 24}
+    lumiere_texte: "Lumière moyenne à faible. Une des rares qui fleurit loin d'une fenêtre. Le soleil direct brûle ses feuilles."
+    toxique_animaux: true
+
+  chlorophytum-comosum:
+    dessin_proche: chlorophytum-comosum
+    lumiere_niveau: 2
+    lumiere_label: "Vive indirecte à moyenne"
+    lumiere_ombre_ok: false
+    lumiere_badge: "☀️☀️ Vive indirecte à moyenne"
+    nom_fr: Plante araignée
+    nom_latin: Chlorophytum comosum
+    arrosage: {base_jours: 8, hiver_facteur: 1.5, min_jours: 5, max_jours: 22, volume_ratio: 0.25,
+      comment: "Laisser sécher les 2-3 premiers cm. Bouts de feuilles bruns = calcaire ou fluor : passer à l'eau filtrée."}
+    fertilisation: {base_jours: 28}
+    rempotage: {base_mois: 18, comment: "Racines charnues qui remplissent vite le pot."}
+    lumiere_texte: "Lumière vive indirecte à moyenne. Tolérante. Le soleil direct pâle ses rayures."
+    toxique_animaux: false
+
+  dracaena-marginata:
+    dessin_proche: dracaena-trifasciata
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne à vive"
+    lumiere_ombre_ok: true
+    lumiere_badge: "☀️ Moyenne à vive · 🌘 faible tolérée"
+    nom_fr: Dracaena marginata
+    nom_latin: Dracaena marginata
+    arrosage: {base_jours: 12, hiver_facteur: 1.8, min_jours: 7, max_jours: 35, volume_ratio: 0.2,
+      comment: "Laisser sécher la moitié du pot. Sensible au fluor et au calcaire : eau filtrée si les pointes brunissent."}
+    fertilisation: {base_jours: 45}
+    nettoyage: {base_jours: 30}
+    rempotage: {base_mois: 36}
+    lumiere_texte: "Lumière moyenne à vive indirecte. Supporte l'ombre au prix d'une croissance très lente."
+    toxique_animaux: true
+
+  aloe-vera:
+    dessin_proche: dracaena-trifasciata
+    lumiere_niveau: 3
+    lumiere_label: "Plein soleil"
+    lumiere_ombre_ok: false
+    lumiere_badge: "☀️☀️☀️ Plein soleil"
+    nom_fr: Aloe vera
+    nom_latin: Aloe barbadensis
+    arrosage:
+      base_jours: 18
+      hiver_facteur: 2.0
+      min_jours: 10
+      max_jours: 60
+      volume_ratio: 0.2
+      comment: >-
+        Trempage franc, puis sécheresse totale : arroser abondamment jusqu'à
+        écoulement, et ne plus rien donner tant que le pot n'est pas sec de
+        part en part. Ne jamais mouiller le coeur de la rosette. Substrat
+        spécial cactus obligatoire, et un pot PERCÉ.
+    fertilisation: {base_jours: 60}
+    sans: [nettoyage]
+    rempotage: {base_mois: 36}
+    lumiere_texte: "Le plus de soleil possible : fenêtre sud ou ouest, contre la vitre. En faible lumière il s'étiole et s'affaisse."
+    toxique_animaux: true
+
+  succulente:
+    dessin_proche: cactus
+    lumiere_niveau: 3
+    lumiere_label: "Plein soleil"
+    lumiere_ombre_ok: false
+    lumiere_badge: "☀️☀️☀️ Plein soleil"
+    nom_fr: Succulente (echeveria, crassula...)
+    nom_latin: Crassulaceae spp.
+    arrosage: {base_jours: 16, hiver_facteur: 2.2, min_jours: 9, max_jours: 60, volume_ratio: 0.2,
+      comment: "Trempage franc puis sécheresse totale. Arroser la TERRE, jamais les feuilles ni la rosette. Substrat cactus."}
+    fertilisation: {base_jours: 60}
+    sans: [nettoyage]
+    rempotage: {base_mois: 36}
+    lumiere_texte: "Plein soleil : fenêtre sud ou ouest, le plus près possible. Étiolement (tige qui s'allonge) = pas assez de lumière."
+    toxique_animaux: false
+
+  cactus:
+    dessin_proche: cactus
+    lumiere_niveau: 3
+    lumiere_label: "Plein soleil direct"
+    lumiere_ombre_ok: false
+    lumiere_badge: "☀️☀️☀️ Plein soleil direct"
+    nom_fr: Cactus
+    nom_latin: Cactaceae spp.
+    arrosage: {base_jours: 24, hiver_facteur: 3.0, min_jours: 14, max_jours: 90, volume_ratio: 0.18,
+      comment: "En hiver, quasiment rien : un cactus au repos, arrosé, pourrit. Reprendre progressivement en mars."}
+    fertilisation: {base_jours: 60, saison: [4, 5, 6, 7, 8]}
+    sans: [nettoyage, rotation]
+    rempotage: {base_mois: 48}
+    lumiere_texte: "Plein soleil direct, fenêtre sud. Tout le reste est un compromis."
+    toxique_animaux: false
+
+  hoya-carnosa:
+    dessin_proche: monstera-adansonii
+    lumiere_niveau: 2
+    lumiere_label: "Vive, un peu de direct le matin"
+    lumiere_ombre_ok: false
+    lumiere_badge: "☀️☀️ Vive, un peu de direct le matin"
+    nom_fr: Hoya (fleur de porcelaine)
+    nom_latin: Hoya carnosa
+    arrosage: {base_jours: 14, hiver_facteur: 1.8, min_jours: 8, max_jours: 40, volume_ratio: 0.2,
+      comment: "Laisser sécher presque entièrement. Feuilles légèrement fripées = il est temps. Ne pas couper les tiges florales fanées : elles refleurissent."}
+    fertilisation: {base_jours: 30}
+    sans: [nettoyage]
+    rempotage: {base_mois: 36, comment: "Elle fleurit mieux à l'étroit : rempoter le plus tard possible."}
+    lumiere_texte: "Lumière vive, y compris un peu de soleil direct le matin. Sans lumière vive, elle ne fleurira jamais."
+    toxique_animaux: false
+
+  peperomia:
+    dessin_proche: pilea-peperomioides
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne à vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Moyenne à vive · 🚫 soleil direct"
+    nom_fr: Peperomia
+    nom_latin: Peperomia spp.
+    arrosage: {base_jours: 12, hiver_facteur: 1.7, min_jours: 7, max_jours: 30, volume_ratio: 0.2,
+      comment: "Feuilles charnues = réserve d'eau. Laisser sécher la moitié du pot. L'excès fait pourrir la tige à la base."}
+    fertilisation: {base_jours: 45}
+    rempotage: {base_mois: 36}
+    lumiere_texte: "Lumière moyenne à vive indirecte. Pas de soleil direct."
+    toxique_animaux: false
+
+  pilea-peperomioides:
+    dessin_proche: pilea-peperomioides
+    lumiere_niveau: 2
+    lumiere_label: "Vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil de midi"
+    lumiere_badge: "☀️☀️ Vive indirecte · 🚫 soleil de midi"
+    nom_fr: Pilea (plante à monnaie chinoise)
+    nom_latin: Pilea peperomioides
+    arrosage: {base_jours: 9, hiver_facteur: 1.6, min_jours: 5, max_jours: 24, volume_ratio: 0.22,
+      comment: "Laisser sécher les 2-3 premiers cm. Feuilles qui tombent = souvent trop d'eau, pas trop peu."}
+    fertilisation: {base_jours: 28}
+    rotation: {base_jours: 7, comment: "À tourner souvent : elle se penche fortement vers la lumière."}
+    rempotage: {base_mois: 18}
+    lumiere_texte: "Lumière vive indirecte. Pas de soleil direct de midi."
+    toxique_animaux: false
+
+  anthurium:
+    dessin_proche: asplenium-nidus
+    lumiere_niveau: 2
+    lumiere_label: "Vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️☀️ Vive indirecte · 🚫 soleil direct"
+    nom_fr: Anthurium
+    nom_latin: Anthurium andraeanum
+    arrosage: {base_jours: 8, hiver_facteur: 1.5, min_jours: 5, max_jours: 20, volume_ratio: 0.25,
+      comment: "Laisser sécher les 2-3 premiers cm. Aime l'air humide : loin des bouches de chauffage."}
+    fertilisation: {base_jours: 28}
+    rempotage: {base_mois: 24}
+    lumiere_texte: "Lumière vive indirecte. Sans elle, il ne refleurit pas. Jamais de soleil direct."
+    toxique_animaux: true
+
+  aglaonema:
+    dessin_proche: asplenium-nidus
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne"
+    lumiere_ombre_ok: true
+    lumiere_badge: "☀️ Moyenne · 🌘 faible tolérée"
+    nom_fr: Aglaonema
+    nom_latin: Aglaonema commutatum
+    arrosage: {base_jours: 11, hiver_facteur: 1.6, min_jours: 6, max_jours: 30, volume_ratio: 0.22,
+      comment: "Laisser sécher la moitié supérieure. Très tolérant à l'oubli."}
+    fertilisation: {base_jours: 45}
+    rempotage: {base_mois: 30}
+    lumiere_texte: "Lumière moyenne à faible. Les variétés rouges/roses demandent plus de lumière que les vertes."
+    toxique_animaux: true
+
+  syngonium:
+    dessin_proche: monstera-adansonii
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne à vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Moyenne à vive · 🚫 soleil direct"
+    nom_fr: Syngonium
+    nom_latin: Syngonium podophyllum
+    arrosage: {base_jours: 8, hiver_facteur: 1.5, min_jours: 5, max_jours: 22, volume_ratio: 0.25,
+      comment: "Laisser sécher les 2-3 premiers cm. Croissance rapide, soif régulière en été."}
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 18}
+    lumiere_texte: "Lumière moyenne à vive indirecte. Pas de soleil direct."
+    toxique_animaux: true
+
+  tradescantia:
+    dessin_proche: monstera-adansonii
+    lumiere_niveau: 2
+    lumiere_label: "Vive, un peu de direct accepté"
+    lumiere_ombre_ok: false
+    lumiere_badge: "☀️☀️ Vive, un peu de direct accepté"
+    nom_fr: Misère (tradescantia)
+    nom_latin: Tradescantia zebrina
+    arrosage: {base_jours: 6, hiver_facteur: 1.5, min_jours: 4, max_jours: 16, volume_ratio: 0.25,
+      comment: "Laisser sécher le premier cm seulement. Se fane vite si oubliée, mais repart de bouture sans problème."}
+    fertilisation: {base_jours: 28}
+    rempotage: {base_mois: 18, comment: "Elle se dégarnit avec l'âge : bouturer et repartir vaut mieux que rempoter."}
+    lumiere_texte: "Lumière vive, un peu de soleil direct accepté. En faible lumière, elle perd ses couleurs et s'allonge."
+    toxique_animaux: false
+
+  chamaedorea-elegans:
+    dessin_proche: chlorophytum-comosum
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Moyenne · 🌘 faible tolérée · 🚫 soleil direct"
+    nom_fr: Palmier de montagne
+    nom_latin: Chamaedorea elegans
+    arrosage: {base_jours: 8, hiver_facteur: 1.5, min_jours: 5, max_jours: 20, volume_ratio: 0.25,
+      comment: "Substrat légèrement humide, jamais détrempé. Pointes brunes = air trop sec ou eau calcaire."}
+    fertilisation: {base_jours: 45}
+    rempotage: {base_mois: 36}
+    lumiere_texte: "Lumière moyenne à faible. Un des rares palmiers à bien vivre loin d'une fenêtre. Jamais de soleil direct."
+    toxique_animaux: false
+
+  dypsis-lutescens:
+    dessin_proche: chlorophytum-comosum
+    lumiere_niveau: 2
+    lumiere_label: "Vive indirecte, beaucoup"
+    lumiere_ombre_ok: false
+    lumiere_badge: "☀️☀️ Vive indirecte, beaucoup"
+    nom_fr: Palmier areca
+    nom_latin: Dypsis lutescens
+    arrosage: {base_jours: 7, hiver_facteur: 1.5, min_jours: 4, max_jours: 18, volume_ratio: 0.28,
+      comment: "Substrat légèrement humide en permanence. Gros buveur en été. Eau filtrée si les pointes brunissent."}
+    fertilisation: {base_jours: 28}
+    rempotage: {base_mois: 30}
+    lumiere_texte: "Lumière vive indirecte, beaucoup. Près d'une fenêtre sud voilée ou d'une fenêtre ouest."
+    toxique_animaux: false
+
+  nephrolepis-exaltata:
+    dessin_proche: chlorophytum-comosum
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Moyenne · 🚫 soleil direct"
+    nom_fr: Fougère de Boston
+    nom_latin: Nephrolepis exaltata
+    arrosage:
+      base_jours: 4
+      hiver_facteur: 1.3
+      min_jours: 2
+      max_jours: 10
+      volume_ratio: 0.3
+      comment: >-
+        Ne doit JAMAIS sécher complètement — un seul oubli se paie en frondes
+        brunies. Si l'air de l'appartement est sec (chauffage), un plateau de
+        billes d'argile humides sous le pot fait plus que la brumisation.
+    fertilisation: {base_jours: 28}
+    sans: [nettoyage]
+    rempotage: {base_mois: 18}
+    lumiere_texte: "Lumière moyenne indirecte. Le soleil direct la grille en quelques jours."
+    toxique_animaux: false
+
+  phalaenopsis:
+    dessin_proche: asplenium-nidus
+    lumiere_niveau: 2
+    lumiere_label: "Vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️☀️ Vive indirecte · 🚫 soleil direct"
+    nom_fr: Orchidée papillon
+    nom_latin: Phalaenopsis spp.
+    arrosage:
+      base_jours: 7
+      hiver_facteur: 1.4
+      min_jours: 5
+      max_jours: 16
+      volume_ratio: 0.3
+      comment: >-
+        Par TREMPAGE : plonger le pot transparent 15 min dans l'eau tiède,
+        égoutter complètement, remettre. Jamais d'eau dans le coeur ni dans le
+        cache-pot. Racines vertes = hydratées, gris argenté = il est temps.
+        Substrat = écorce, jamais du terreau.
+    fertilisation: {base_jours: 21, comment: "Engrais orchidée dilué de moitié."}
+    sans: [nettoyage, rotation]
+    rempotage: {base_mois: 24, comment: "Quand l'écorce se décompose. Jamais pendant la floraison."}
+    lumiere_texte: >-
+      Lumière vive indirecte : fenêtre est idéale, ou ouest à 1 m. Jamais de
+      soleil direct. Sans lumière vive, elle ne refera jamais de hampe florale.
+    toxique_animaux: false
+
+  monstera-adansonii:
+    dessin_proche: monstera-adansonii
+    lumiere_niveau: 2
+    lumiere_label: "Vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil de midi"
+    lumiere_badge: "☀️☀️ Vive indirecte · 🚫 soleil de midi"
+    nom_fr: Monstera adansonii
+    nom_latin: Monstera adansonii
+    arrosage:
+      base_jours: 7
+      hiver_facteur: 1.5
+      min_jours: 4
+      max_jours: 22
+      volume_ratio: 0.25
+      comment: >-
+        Laisser sécher les 2-3 premiers cm. Elle sèche nettement plus vite que
+        la Monstera deliciosa : feuilles plus fines, pot plus petit. Arroser par
+        le haut jusqu'à écoulement, puis vider la soucoupe. Feuilles molles et
+        pendantes = elle a soif ; feuilles jaunes du bas = trop d'eau.
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 18, comment: "Croissance rapide. Un tuteur ou un support à grimper fait grossir les feuilles."}
+    lumiere_texte: >-
+      Lumière vive indirecte : à 1-2 m d'une fenêtre sud, ou juste à côté d'une
+      fenêtre est ou ouest. Le soleil direct de midi brûle ses feuilles fines,
+      plus vite que sur une deliciosa.
+    toxique_animaux: true
+
+  fittonia-albivenis:
+    dessin_proche: fittonia
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne à vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Moyenne à vive · 🚫 soleil direct"
+    nom_fr: Fittonia (plante mosaïque)
+    nom_latin: Fittonia albivenis
+    arrosage:
+      base_jours: 4
+      hiver_facteur: 1.3
+      min_jours: 2
+      max_jours: 10
+      volume_ratio: 0.3
+      comment: >-
+        Substrat toujours légèrement humide, jamais sec. C'est la plus assoiffée
+        de la maison. Elle s'effondre d'un bloc quand elle a soif et se relève
+        en deux heures — c'est spectaculaire, mais chaque épisode l'abîme :
+        s'en servir comme signal d'alarme, pas comme méthode. Elle aime l'air
+        humide, donc mal le chauffage en hiver.
+    fertilisation: {base_jours: 28}
+    rempotage: {base_mois: 18}
+    lumiere_texte: >-
+      Lumière moyenne à vive indirecte, JAMAIS de soleil direct : il grille les
+      feuilles et fait pâlir les nervures qui font tout son intérêt. Un coin de
+      pièce clair, en retrait de la fenêtre, lui va mieux qu'un rebord.
+    toxique_animaux: false
+
+  asplenium-nidus:
+    dessin_proche: asplenium-nidus
+    lumiere_niveau: 1
+    lumiere_label: "Moyenne"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Moyenne · 🌘 faible tolérée · 🚫 soleil direct"
+    nom_fr: Fougère nid d'oiseau
+    nom_latin: Asplenium nidus
+    arrosage:
+      base_jours: 6
+      hiver_facteur: 1.4
+      min_jours: 4
+      max_jours: 16
+      volume_ratio: 0.28
+      comment: >-
+        Arroser le terreau AUTOUR de la rosette, jamais dans le cœur : l'eau y
+        stagne et fait pourrir la couronne, ce dont la plante ne se remet pas.
+        Garder légèrement humide, ne jamais laisser sécher complètement.
+    fertilisation: {base_jours: 30}
+    nettoyage: {base_jours: 30, comment: "Chiffon humide sur les frondes, dans le sens de la nervure."}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+      Lumière moyenne indirecte. Elle vit sous la canopée dans la nature : le
+      soleil direct brûle ses frondes en quelques jours. Elle supporte bien un
+      coin sombre.
+    toxique_animaux: false
+
+  pachira-aquatica:
+    dessin_proche: pachira-aquatica
+    lumiere_niveau: 2
+    lumiere_label: "Vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_badge: "☀️☀️ Vive indirecte"
+    nom_fr: Pachira (arbre à argent)
+    nom_latin: Pachira aquatica
+    arrosage:
+      base_jours: 12
+      hiver_facteur: 1.8
+      min_jours: 7
+      max_jours: 35
+      volume_ratio: 0.22
+      comment: >-
+        Laisser sécher la moitié supérieure du pot. Son tronc stocke de l'eau :
+        le sur-arrosage est de loin la première cause de mort — feuilles jaunes
+        qui tombent, base du tronc qui ramollit. Vider impérativement le
+        cache-pot après arrosage, l'eau qui stagne dessous ne se voit pas.
+    fertilisation: {base_jours: 30}
+    nettoyage: {base_jours: 30}
+    rotation: {base_jours: 14, comment: "À tourner : sans ça elle se penche franchement vers la fenêtre."}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+      Lumière vive indirecte. Elle tolère un peu de soleil direct doux, du matin
+      ou de fin de journée, mais pas le plein soleil de midi. En faible lumière
+      elle s'étiole et perd ses feuilles du bas.
+    toxique_animaux: false
+
+  schlumbergera:
+    dessin_proche: schlumbergera
+    lumiere_niveau: 2
+    lumiere_label: "Vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil brûlant"
+    lumiere_badge: "☀️☀️ Vive indirecte · 🚫 soleil brûlant"
+    nom_fr: Cactus de Noël
+    nom_latin: Schlumbergera spp.
+    arrosage:
+      base_jours: 10
+      hiver_facteur: 1.4
+      min_jours: 6
+      max_jours: 24
+      volume_ratio: 0.25
+      comment: >-
+        Ce n'est PAS un cactus du désert, malgré son nom : il vient de la forêt
+        tropicale brésilienne, où il pousse sur les arbres. Le traiter comme un
+        cactus le tue. Laisser sécher le premier tiers du pot seulement, jamais
+        la sécheresse totale. Segments fripés ou mous = il a soif.
+    fertilisation: {base_jours: 30}
+    sans: [nettoyage]
+    rempotage: {base_mois: 36, comment: "Il fleurit mieux à l'étroit. Jamais pendant la floraison."}
+    lumiere_texte: >-
+      Lumière vive indirecte, jamais de soleil direct brûlant qui rougit et
+      marque ses segments. Pour qu'il fleurisse, il lui faut à l'automne des
+      nuits longues (12 h d'obscurité) et fraîches — donc pas dans une pièce
+      éclairée le soir.
+    toxique_animaux: false
+
+  # ── Fiches redigees par un modele d'IA puis verifiees (bornes, ton,
+  # silhouettes). A relire avant de s'y fier pour une plante precieuse.
+
+  alocasia-zebrina:
+    lumiere_niveau: 2
+    lumiere_label: "Lumiere vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️☀️ Lumiere vive indirecte · 🚫 soleil direct"
+    dessin_proche: monstera-adansonii
+    nom_fr: Alocasia zebrina
+    nom_latin: Alocasia zebrina
+    arrosage:
+      base_jours: 6
+      hiver_facteur: 1.5
+      min_jours: 4
+      max_jours: 14
+      volume_ratio: 0.25
+      comment: >-
+        Laisser secher la surface du terreau sur environ deux a trois
+        centimetres avant de fournir un nouvel arrosage. Arroser abondamment
+        par le haut jusqu'a ecoulement sous le pot, puis vider la soucoupe.
+        Eviter de laisser le terreau totalement sec ou detrempe pendant une
+        longue periode pour prevenir le pourrissement des rhizomes.
+    fertilisation: {base_jours: 14}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+        Placer la plante a proximite d'une fenetre bien eclairee orientee est
+        ou ouest, mais a l'abri des rayons directs du soleil de midi. Une
+        luminosite insuffisante provoque l'etiolement des tiges et le
+        jaunissement du feuillage.
+    toxique_animaux: true
+
+  alocasia-amazonica-polly:
+    lumiere_niveau: 2
+    lumiere_label: "Lumiere vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️☀️ Lumiere vive indirecte · 🚫 soleil direct"
+    dessin_proche: monstera-adansonii
+    nom_fr: Alocasia Polly
+    nom_latin: Alocasia x amazonica 'Polly'
+    arrosage:
+      base_jours: 6
+      hiver_facteur: 1.6
+      min_jours: 4
+      max_jours: 14
+      volume_ratio: 0.22
+      comment: >-
+        Attendre que la couche superieure du substrat soit seche au toucher
+        avant d'arroser. Effectuer un arrosage par le haut avec une eau non
+        calcaire a temperature ambiante, puis vider le surplus de la soucoupe.
+        Veiller a ne pas laisser stagner d'eau sous le pot pour preserver le
+        systeme racinaire.
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+        Installer l'alocasia pres d'une source lumineuse importante sans
+        exposition directe aux rayons du soleil. Une exposition aux rayons
+        brulants risque de bruler ses feuilles epaisses et foncees.
+    toxique_animaux: true
+
+  stromanthe-sanguinea-triostar:
+    lumiere_niveau: 2
+    lumiere_label: "Lumiere vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️☀️ Lumiere vive indirecte · 🚫 soleil direct"
+    dessin_proche: fittonia
+    nom_fr: Stromanthe Triostar
+    nom_latin: Stromanthe sanguinea 'Triostar'
+    arrosage:
+      base_jours: 5
+      hiver_facteur: 1.4
+      min_jours: 3
+      max_jours: 10
+      volume_ratio: 0.25
+      comment: >-
+        Maintenir le terreau legerement humide en permanence sans jamais
+        l'impregner excessivement. Arroser de preference par le haut avec une
+        eau filtree ou peu calcaire des que le dessus du terreau commence a
+        secher. Eviter absolument la dessiccation complete du terreau qui fait
+        brunir le bord des feuilles.
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+        Placer la plante dans un endroit tres lumineux mais sans soleil direct
+        pour conserver la vivacite de son panachage rose et blanc. Un
+        emplacement a un a deux metres d'une fenetre bien orientee est ideal.
+    toxique_animaux: false
+
+  ctenanthe-burle-marxii:
+    lumiere_niveau: 1
+    lumiere_label: "Lumiere moyenne"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Lumiere moyenne · 🌘 faible tolérée · 🚫 soleil direct"
+    dessin_proche: fittonia
+    nom_fr: Ctenanthe burle-marxii
+    nom_latin: Ctenanthe burle-marxii
+    arrosage:
+      base_jours: 5
+      hiver_facteur: 1.4
+      min_jours: 3
+      max_jours: 10
+      volume_ratio: 0.22
+      comment: >-
+        Verifier le premier centimetre de terreau et arroser des qu'il devient
+        sec. Utiliser de l'eau tiede et temperee, puis vider le surplus ecoule
+        dans le cache-pot ou la soucoupe. Un manque d'eau fait enrouler les
+        feuilles sur elles-memes.
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+        Positionner dans une piece lumineuse ou a mi-ombre, hors de la portee
+        des rayons directs du soleil. Cette plante s'adapte tres bien aux
+        conditions de luminosite moderee.
+    toxique_animaux: false
+
+  dieffenbachia-seguine:
+    lumiere_niveau: 1
+    lumiere_label: "Lumiere moyenne"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Lumiere moyenne · 🌘 faible tolérée · 🚫 soleil direct"
+    dessin_proche: asplenium-nidus
+    nom_fr: Dieffenbachia
+    nom_latin: Dieffenbachia seguine
+    arrosage:
+      base_jours: 7
+      hiver_facteur: 1.5
+      min_jours: 4
+      max_jours: 14
+      volume_ratio: 0.25
+      comment: >-
+        Laisser secher le quart superieur du pot entre deux arrosages. Arroser
+        moderement par le haut jusqu'a ce que l'eau commence a s'ecouler par
+        les trous de drainage. Retirer l'eau stagnante dans la soucoupe afin
+        de proteger les racines du risque de pourriture.
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+        Placer dans une zone a luminosite moyenne ou vive tamisee. Eviter
+        absolument le soleil direct qui blesse le feuillage et decolorise ses
+        motifs.
+    toxique_animaux: true
+
+  schefflera-arboricola:
+    lumiere_niveau: 2
+    lumiere_label: "Lumiere vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil de midi"
+    lumiere_badge: "☀️☀️ Lumiere vive indirecte · 🚫 soleil de midi"
+    dessin_proche: pachira-aquatica
+    nom_fr: Schefflera arboricola
+    nom_latin: Schefflera arboricola
+    arrosage:
+      base_jours: 8
+      hiver_facteur: 1.6
+      min_jours: 5
+      max_jours: 16
+      volume_ratio: 0.25
+      comment: >-
+        Attendre que la moitie superieure du terreau soit seche avant
+        d'arroser de nouveau. Arroser abondamment jusqu'a ecoulement complet
+        par le bas du pot, puis eliminer le surplus de la soucoupe. Un exces
+        d'eau entraine la chute prematuree des folioles.
+    fertilisation: {base_jours: 28}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+        Placer la plante pres d'une fenetre tres lumineuse. Elle tolere un peu
+        de soleil direct le matin ou en fin de journee, mais doit etre
+        protegee du soleil cuisant de mi-journee.
+    toxique_animaux: true
+
+  yucca-elephantipes:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "ombre prolongée"
+    lumiere_badge: "☀️☀️ Lumière vive · 🚫 ombre prolongée"
+    dessin_proche: dracaena-trifasciata
+    nom_fr: Yucca géant
+    nom_latin: Yucca elephantipes
+    arrosage:
+      base_jours: 14
+      hiver_facteur: 2.0
+      min_jours: 7
+      max_jours: 35
+      volume_ratio: 0.22
+      comment: >-
+        Laisser sécher le terreau sur plus de la moitié du pot avant
+        d'arroser. Un excès d'eau provoque le ramollissement du tronc et le
+        jaunissement des feuilles basales. Vider systématiquement la soucoupe
+        après l'arrosage.
+    fertilisation: {base_jours: 30}
+    rempotage: {base_mois: 36}
+    lumiere_texte: >-
+        Placer près d'une fenêtre exposée au sud ou à l'est. Le yucca tolère
+        le soleil direct et a besoin d'une très forte luminosité pour
+        maintenir des tiges rigides.
+    toxique_animaux: true
+
+  beaucarnea-recurvata:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "ombre prolongée"
+    lumiere_badge: "☀️☀️ Lumière vive · 🚫 ombre prolongée"
+    dessin_proche: pachira-aquatica
+    nom_fr: Pied d'éléphant
+    nom_latin: Beaucarnea recurvata
+    arrosage:
+      base_jours: 18
+      hiver_facteur: 2.2
+      min_jours: 10
+      max_jours: 45
+      volume_ratio: 0.2
+      comment: >-
+        Attendre que la totalité du substrat soit sèche entre deux arrosages.
+        Le caudex gonflé emmagasine l'eau et rend la plante très résistante à
+        la sécheresse. Arroser généreusement par le haut puis vider
+        l'excédent.
+    fertilisation: {base_jours: 45}
+    rempotage: {base_mois: 36}
+    lumiere_texte: >-
+        Installer à proximité immédiate d'une fenêtre très lumineuse,
+        idéalement avec du soleil direct en journée. Un éclairage insuffisant
+        ralentit fortement sa croissance.
+    toxique_animaux: false
+
+  strelitzia-nicolai:
+    lumiere_niveau: 2
+    lumiere_label: "Très vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "manque de lumière"
+    lumiere_badge: "☀️☀️ Très vive · 🚫 manque de lumière"
+    dessin_proche: asplenium-nidus
+    nom_fr: Oiseau de paradis blanc
+    nom_latin: Strelitzia nicolai
+    arrosage:
+      base_jours: 7
+      hiver_facteur: 1.6
+      min_jours: 4
+      max_jours: 18
+      volume_ratio: 0.25
+      comment: >-
+        Laisser sécher les premiers centimètres de terreau avant d'arroser
+        abondamment. Cette grande plante consomme beaucoup d'eau en été.
+        Éviter toutefois de laisser de l'eau stagnante dans le fond du pot.
+    fertilisation: {base_jours: 15}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+        Placer à moins d'un mètre d'une grande fenêtre orientée au sud ou à
+        l'ouest. Le soleil direct est très bénéfique pour la rigidité du
+        feuillage.
+    toxique_animaux: true
+
+  philodendron-birkin:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct intense"
+    lumiere_badge: "☀️☀️ Lumière vive indirecte · 🚫 soleil direct intense"
+    dessin_proche: fittonia
+    nom_fr: Philodendron Birkin
+    nom_latin: Philodendron 'Birkin'
+    arrosage:
+      base_jours: 8
+      hiver_facteur: 1.5
+      min_jours: 5
+      max_jours: 18
+      volume_ratio: 0.22
+      comment: >-
+        Laisser sécher la moitié supérieure du terreau avant d'arroser à
+        nouveau. Un surarrosage cause le pourrissement des racines et
+        l'apparition de taches brunes sur le feuillage panaché.
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+        Disposer près d'une fenêtre bien éclairée sans soleil direct brûlant.
+        Une bonne luminosité est essentielle pour maintenir les rayures
+        blanches bien nettes.
+    toxique_animaux: true
+
+  philodendron-erubescens:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️☀️ Lumière vive indirecte · 🚫 soleil direct"
+    dessin_proche: monstera-adansonii
+    nom_fr: Philodendron rouge
+    nom_latin: Philodendron erubescens
+    arrosage:
+      base_jours: 8
+      hiver_facteur: 1.5
+      min_jours: 5
+      max_jours: 20
+      volume_ratio: 0.22
+      comment: >-
+        Vérifier l'humidité du terreau en enfonçant un doigt sur quelques
+        centimètres et arroser quand il est sec. Arroser par le haut jusqu'à
+        l'écoulement sous le pot. Veiller à ne pas laisser baigner la plante
+        dans l'eau.
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+        Placer à un ou deux mètres d'une fenêtre exposée à l'est ou à l'ouest.
+        Une lumière indirecte préserve la teinte sombre et cuivrée des jeunes
+        tiges et feuilles.
+    toxique_animaux: true
+
+  rhaphidophora-tetrasperma:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière vive indirecte"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct de midi"
+    lumiere_badge: "☀️☀️ Lumière vive indirecte · 🚫 soleil direct de midi"
+    dessin_proche: monstera-adansonii
+    nom_fr: Faux Monstera
+    nom_latin: Rhaphidophora tetrasperma
+    arrosage:
+      base_jours: 7
+      hiver_facteur: 1.5
+      min_jours: 4
+      max_jours: 16
+      volume_ratio: 0.22
+      comment: >-
+        Laisser sécher la surface du substrat sur trois centimètres avant
+        d'arroser abondamment. L'eau en excès doit s'évacuer facilement pour
+        protéger les racines fines. Réduire légèrement la fréquence en hiver.
+    fertilisation: {base_jours: 15}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+        Installer près d'une fenêtre lumineuse filtrée par un voilage. Un
+        éclairage suffisant favorise la découpe caractéristique des nouvelles
+        feuilles.
+    toxique_animaux: true
+
+  ceropegia-woodii:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct intense"
+    lumiere_badge: "☀️☀️ Lumière vive · 🚫 soleil direct intense"
+    dessin_proche: chlorophytum-comosum
+    nom_fr: Chaîne de cœurs
+    nom_latin: Ceropegia woodii
+    arrosage:
+      base_jours: 12
+      hiver_facteur: 2.0
+      min_jours: 7
+      max_jours: 30
+      volume_ratio: 0.2
+      comment: >-
+        Vérifier la fermeté des petites feuilles tubéreuses. Toucher le
+        substrat qui doit être totalement sec avant d'arroser. Arroser
+        modérément par le haut sans détremper la base des tiges. Un excès
+        d'eau provoque le pourrissement des tubercules et la chute des
+        feuilles.
+    fertilisation: {base_jours: 60}
+    rempotage: {base_mois: 24}
+    sans: [nettoyage]
+    lumiere_texte: >-
+        Placer la plante près d'une fenêtre orientée à l'est ou à l'ouest. Une
+        lumière vive favorise le motif du feuillage et la floraison. Éviter le
+        soleil direct aux heures les plus chaudes de la journée.
+    toxique_animaux: false
+
+  senecio-rowleyanus:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière très vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "ombre prolongée"
+    lumiere_badge: "☀️☀️ Lumière très vive · 🚫 ombre prolongée"
+    dessin_proche: chlorophytum-comosum
+    nom_fr: Chapelet de perles
+    nom_latin: Senecio rowleyanus
+    arrosage:
+      base_jours: 14
+      hiver_facteur: 2.2
+      min_jours: 8
+      max_jours: 35
+      volume_ratio: 0.18
+      comment: >-
+        Observer la fermeté des perles vertes. Attendre que le terreau soit
+        complètement sec entre deux arrosages. Arroser par le bas ou au niveau
+        du sol sans mouiller le feuillage accumulé en surface. L'excès
+        d'humidité entraîne le ramollissement rapide des billes.
+    fertilisation: {base_jours: 60}
+    rempotage: {base_mois: 36}
+    sans: [nettoyage]
+    lumiere_texte: >-
+        Installer le pot juste devant une fenêtre très lumineuse. Un apport
+        direct de soleil doux aide à maintenir une croissance compacte.
+        L'ombre provoque l'étiolement des tiges et l'espacement des perles.
+    toxique_animaux: true
+
+  sedum-morganianum:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "ombre prolongée"
+    lumiere_badge: "☀️☀️ Lumière vive · 🚫 ombre prolongée"
+    dessin_proche: chlorophytum-comosum
+    nom_fr: Orpin de Morgane
+    nom_latin: Sedum morganianum
+    arrosage:
+      base_jours: 16
+      hiver_facteur: 2.5
+      min_jours: 10
+      max_jours: 40
+      volume_ratio: 0.2
+      comment: >-
+        Inspecter la rigidité des feuilles charnues. Laisser sécher
+        l'intégralité du terreau avant tout apport d'eau. Arroser avec
+        modération sans toucher exagérément les tiges sensibles aux chocs. Un
+        arrosage excessif fait rapidement tomber les feuilles.
+    fertilisation: {base_jours: 60}
+    rempotage: {base_mois: 36}
+    sans: [nettoyage]
+    lumiere_texte: >-
+        Placer en emplacement très lumineux, idéalement près d'une fenêtre
+        bien exposée. Quelques heures de soleil direct permettent de conserver
+        un feuillage très dense. Sans lumière suffisante, la plante s'étire et
+        se fragilise.
+    toxique_animaux: false
+
+  crassula-ovata:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière vive"
+    lumiere_ombre_ok: false
+    lumiere_badge: "☀️☀️ Lumière vive"
+    dessin_proche: pachira-aquatica
+    nom_fr: Arbre de jade
+    nom_latin: Crassula ovata
+    arrosage:
+      base_jours: 18
+      hiver_facteur: 2.5
+      min_jours: 10
+      max_jours: 45
+      volume_ratio: 0.22
+      comment: >-
+        Pincer délicatement une feuille pour évaluer sa fermeté. Arroser
+        uniquement lorsque le terreau est entièrement sec. Laisser l'eau
+        s'écouler complètement et vider la soucoupe. Un excès d'eau provoque
+        le pourrissement du tronc et des racines.
+    fertilisation: {base_jours: 60}
+    rempotage: {base_mois: 36}
+    sans: [nettoyage]
+    lumiere_texte: >-
+        Poser à proximité immédiate d'une fenêtre bien exposée. Le soleil
+        direct toléré renforce la structure arborescente et teinte le bord des
+        feuilles de rouge. Un manque de lumière entraîne l'affaissement des
+        branches.
+    toxique_animaux: true
+
+  echeveria-elegans:
+    lumiere_niveau: 3
+    lumiere_label: "Plein soleil"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "ombre prolongée"
+    lumiere_badge: "☀️☀️☀️ Plein soleil · 🚫 ombre prolongée"
+    dessin_proche: cactus
+    nom_fr: Échévéria
+    nom_latin: Echeveria elegans
+    arrosage:
+      base_jours: 20
+      hiver_facteur: 2.5
+      min_jours: 12
+      max_jours: 45
+      volume_ratio: 0.2
+      comment: >-
+        S'assurer que la terre est complètement sèche en profondeur avant tout
+        apport. Ne jamais verser d'eau au cœur de la rosette pour éviter la
+        stagnation d'humidité. Arroser le terreau sur les bords du pot. En cas
+        de doute, attendre quelques jours de plus.
+    fertilisation: {base_jours: 60}
+    rempotage: {base_mois: 24}
+    sans: [nettoyage, rotation]
+    lumiere_texte: >-
+        Exposer en plein soleil directement derrière une fenêtre orientée au
+        sud. Un éclairage maximal conserve la forme compacte de la rosette et
+        la couleur des feuilles. Un manque de lumière provoque un étiolement
+        rapide.
+    toxique_animaux: false
+
+  haworthiopsis-attenuata:
+    lumiere_niveau: 1
+    lumiere_label: "Lumière moyenne à vive"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "soleil direct intense"
+    lumiere_badge: "☀️ Lumière moyenne à vive · 🌘 faible tolérée · 🚫 soleil direct intense"
+    dessin_proche: dracaena-trifasciata
+    nom_fr: Haworthia à bandes
+    nom_latin: Haworthiopsis attenuata
+    arrosage:
+      base_jours: 21
+      hiver_facteur: 2.2
+      min_jours: 14
+      max_jours: 45
+      volume_ratio: 0.2
+      comment: >-
+        Vérifier la sécheresse intégrale du substrat avant d'arroser. Apporter
+        l'eau directement sur le terreau autour de la plante sans gorger le
+        centre de la rosette. Vider systématiquement l'excédent retenu dans la
+        soucoupe. Laisser sécher complètement entre chaque arrosage.
+    fertilisation: {base_jours: 60}
+    rempotage: {base_mois: 36}
+    sans: [nettoyage]
+    lumiere_texte: >-
+        Placer à proximité d'une fenêtre sans exposition directe au soleil
+        cuisant de l'après-midi. La plante tolère les niveaux de lumière
+        modérés tout en conservant son port compact. Un soleil trop direct
+        peut faire brunir le feuillage.
+    toxique_animaux: false
+
+  euphorbia-trigona:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "ombre prolongée"
+    lumiere_badge: "☀️☀️ Lumière vive · 🚫 ombre prolongée"
+    dessin_proche: cactus
+    nom_fr: Euphorbe cathédrale
+    nom_latin: Euphorbia trigona
+    arrosage:
+      base_jours: 18
+      hiver_facteur: 2.5
+      min_jours: 10
+      max_jours: 45
+      volume_ratio: 0.2
+      comment: >-
+        Laisser sécher entièrement le terreau entre deux arrosages. Arroser
+        modérément par le haut sans détremper le substrat. Attention au latex
+        blanc toxique et irritant en cas de coupure des tiges.
+    fertilisation: {base_jours: 60}
+    rempotage: {base_mois: 24}
+    sans: [nettoyage]
+    lumiere_texte: >-
+        Placer près d'une fenêtre bien exposée. Supporte le soleil direct
+        après une phase d'acclimatation progressive.
+    toxique_animaux: true
+
+  rhipsalis-baccifera:
+    lumiere_niveau: 1
+    lumiere_label: "Lumière moyenne à vive indirecte"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "soleil direct intense"
+    lumiere_badge: "☀️ Lumière moyenne à vive indirecte · 🌘 faible tolérée · 🚫 soleil direct intense"
+    dessin_proche: schlumbergera
+    nom_fr: Cactus gui
+    nom_latin: Rhipsalis baccifera
+    arrosage:
+      base_jours: 10
+      hiver_facteur: 1.6
+      min_jours: 5
+      max_jours: 25
+      volume_ratio: 0.22
+      comment: >-
+        Arroser dès que le premier tiers de la surface du substrat est sec.
+        Préférer un arrosage par le haut avec de l'eau claire non calcaire. Ne
+        pas laisser d'eau stagnante dans le fond de la soucoupe.
+    fertilisation: {base_jours: 45}
+    rempotage: {base_mois: 24}
+    sans: [nettoyage]
+    lumiere_texte: >-
+        Placer à proximité d'une fenêtre sans exposition directe aux rayons
+        brûlants du soleil. S'adapte bien à une luminosité moyenne.
+    toxique_animaux: false
+
+  platycerium-bifurcatum:
+    lumiere_niveau: 1
+    lumiere_label: "Lumière moyenne"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Lumière moyenne · 🌘 faible tolérée · 🚫 soleil direct"
+    dessin_proche: asplenium-nidus
+    nom_fr: Fougère corne d'élan
+    nom_latin: Platycerium bifurcatum
+    arrosage:
+      base_jours: 6
+      hiver_facteur: 1.5
+      min_jours: 3
+      max_jours: 14
+      volume_ratio: 0.25
+      comment: >-
+        Immerger la base dans une bassine d'eau non calcaire pendant quinze
+        minutes dès que la motte devient légère. Égoutter soigneusement avant
+        de remettre en place. Ne jamais essuyer ni gratter la fine pellicule
+        argentée des frondes.
+    fertilisation: {base_jours: 30}
+    rempotage: {base_mois: 24}
+    sans: [nettoyage]
+    lumiere_texte: >-
+        Installer dans une pièce lumineuse à distance raisonnable des
+        fenêtres. Supporte l'ombre légère tout en gardant une croissance
+        lente.
+    toxique_animaux: false
+
+  adiantum-raddianum:
+    lumiere_niveau: 1
+    lumiere_label: "Lumière tamisée"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Lumière tamisée · 🌘 faible tolérée · 🚫 soleil direct"
+    dessin_proche: fittonia
+    nom_fr: Capillaire de Montpellier
+    nom_latin: Adiantum raddianum
+    arrosage:
+      base_jours: 4
+      hiver_facteur: 1.3
+      min_jours: 2
+      max_jours: 8
+      volume_ratio: 0.25
+      comment: >-
+        Maintenir la terre constamment fraîche sans la détremper. Arroser dès
+        que le dessus du terreau commence à s'assécher très légèrement. Un
+        manque d'eau assèche irréversiblement les frondes délicates.
+    fertilisation: {base_jours: 30}
+    rempotage: {base_mois: 24}
+    sans: [nettoyage]
+    lumiere_texte: >-
+        Poser près d'une fenêtre orientée au nord ou en retrait d'une baie
+        vitrée. Garder à l'abri absolu des rayons directs du soleil.
+    toxique_animaux: false
+
+  pteris-cretica:
+    lumiere_niveau: 1
+    lumiere_label: "Lumière douce"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Lumière douce · 🌘 faible tolérée · 🚫 soleil direct"
+    dessin_proche: asplenium-nidus
+    nom_fr: Ptéris de Crète
+    nom_latin: Pteris cretica
+    arrosage:
+      base_jours: 5
+      hiver_facteur: 1.4
+      min_jours: 3
+      max_jours: 10
+      volume_ratio: 0.25
+      comment: >-
+        Arroser régulièrement afin de maintenir le terreau uniformément
+        humide. Éviter tout dessèchement complet qui fait brunir l'extrémité
+        des frondes. Vider l'excès d'eau accumulé au fond du cache-pot.
+    fertilisation: {base_jours: 30}
+    rempotage: {base_mois: 24}
+    sans: [nettoyage]
+    lumiere_texte: >-
+        Placer à l'ombre partielle ou près d'une fenêtre exposée à l'est ou au
+        nord. Ne pas exposer au soleil direct sous peine de brûlures.
+    toxique_animaux: false
+
+  begonia-maculata:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière vive sans soleil direct"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️☀️ Lumière vive sans soleil direct · 🚫 soleil direct"
+    dessin_proche: pachira-aquatica
+    nom_fr: Bégonia maculé
+    nom_latin: Begonia maculata
+    arrosage:
+      base_jours: 6
+      hiver_facteur: 1.5
+      min_jours: 3
+      max_jours: 12
+      volume_ratio: 0.22
+      comment: >-
+        Laisser sécher les deux premiers centimètres du terreau avant
+        d'arroser. Verser l'eau directement au pied pour ne pas mouiller les
+        feuilles. Vider la soucoupe une quinzaine de minutes après l'apport
+        d'eau.
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 12}
+    lumiere_texte: >-
+        Installer à un ou deux mètres d'une fenêtre lumineuse avec voile
+        d'ombrage. Un manque de lumière affadit les taches argentées
+        caractéristiques.
+    toxique_animaux: true
+
+  begonia-rex:
+    lumiere_niveau: 1
+    lumiere_label: "Lumière moyenne à vive sans soleil direct"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Lumière moyenne à vive sans soleil direct · 🚫 soleil direct"
+    dessin_proche: fittonia
+    nom_fr: Bégonia royal
+    nom_latin: Begonia rex
+    arrosage:
+      base_jours: 6
+      hiver_facteur: 1.5
+      min_jours: 3
+      max_jours: 14
+      volume_ratio: 0.2
+      comment: >-
+        Vérifier l'humidité du substrat en surface avant d'intervenir. Laisser
+        sécher le premier centimètre du terreau entre deux apports d'eau.
+        Arroser directement sur la terre sans mouiller le feuillage ni le cœur
+        de la plante afin d'éviter le développement de pourriture. Évacuer
+        systématiquement l'excès d'eau accumulé dans la soucoupe.
+    fertilisation: {base_jours: 30}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+        Placer à proximité d'une fenêtre orientée à l'est ou à l'ouest, ou
+        légèrement en retrait d'une fenêtre au sud. Les rayons directs du
+        soleil risquent de brûler le feuillage très décoratif. Une exposition
+        trop sombre ternit les motifs et ralentit la croissance.
+    toxique_animaux: true
+
+  oxalis-triangularis:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil brûlant"
+    lumiere_badge: "☀️☀️ Lumière vive · 🚫 soleil brûlant"
+    dessin_proche: fittonia
+    nom_fr: Oxalis pourpre
+    nom_latin: Oxalis triangularis
+    arrosage:
+      base_jours: 6
+      hiver_facteur: 1.6
+      min_jours: 3
+      max_jours: 16
+      volume_ratio: 0.2
+      comment: >-
+        Enfoncer le doigt dans le terreau pour s'assurer que la surface est
+        sèche sur un centimètre. Arroser modérément par le haut jusqu'à
+        l'apparition des premières gouttes sous le pot. Vider le surplus d'eau
+        immédiatement pour préserver les bulbes de l'excès d'humidité. En cas
+        de période de dormance, suspendre presque totalement les arrosages.
+    fertilisation: {base_jours: 30}
+    rempotage: {base_mois: 24}
+    sans: [nettoyage]
+    lumiere_texte: >-
+        Placer très près d'une fenêtre offrant une luminosité intense pour
+        inciter les feuilles à s'ouvrir pleinement. Tolère le soleil direct
+        doux en matinée ou en fin de journée. Éviter le soleil brûlant du
+        milieu de journée qui assèche le feuillage fragile.
+    toxique_animaux: true
+
+  saintpaulia-ionantha:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière vive filtrée"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️☀️ Lumière vive filtrée · 🚫 soleil direct"
+    dessin_proche: fittonia
+    nom_fr: Violette africaine
+    nom_latin: Saintpaulia ionantha
+    arrosage:
+      base_jours: 7
+      hiver_facteur: 1.4
+      min_jours: 4
+      max_jours: 14
+      volume_ratio: 0.2
+      comment: >-
+        Toucher la surface de la terre pour vérifier qu'elle est légèrement
+        sèche avant d'arroser. Privilégier un arrosage par le bas en laissant
+        tremper le pot quinze minutes dans un fond d'eau tiède. Ne jamais
+        mouiller le feuillage velu ni le centre de la rosette sous peine de
+        faire tacher ou pourrir les feuilles. Bien laisser égoutter le pot
+        avant de le remettre sur son support.
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 12}
+    sans: [nettoyage]
+    lumiere_texte: >-
+        Installer à proximité immédiate d'une fenêtre lumineuse équipée d'un
+        voilage filtrant. Une forte luminosité indirecte est indispensable
+        pour stimuler l'apparition de nouvelles fleurs tout au long de
+        l'année. Garder à l'abri des courants d'air frais et des sources de
+        chaleur directes.
+    toxique_animaux: false
+
+  hedera-helix:
+    lumiere_niveau: 1
+    lumiere_label: "Lumière moyenne"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Lumière moyenne · 🌘 faible tolérée · 🚫 soleil direct"
+    dessin_proche: monstera-adansonii
+    nom_fr: Lierre commun
+    nom_latin: Hedera helix
+    arrosage:
+      base_jours: 6
+      hiver_facteur: 1.5
+      min_jours: 3
+      max_jours: 14
+      volume_ratio: 0.22
+      comment: >-
+        Vérifier que le terreau est sec sur deux centimètres en profondeur
+        avant d'apporter de l'eau. Arroser de façon uniforme sur toute la
+        surface de la motte. Laisser l'eau s'écouler librement par les trous
+        du pot et jeter l'excédent retenu dans la soucoupe. Un manque prolongé
+        d'eau entraîne le dessèchement des jeunes pousses.
+    fertilisation: {base_jours: 30}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+        S'adapte à de multiples emplacements, allant d'une fenêtre orientée
+        nord à une pièce moyennement éclairée. Supporte très bien les coins
+        plus sombres que la majorité des plantes d'intérieur. Éviter le soleil
+        direct qui risque de décolorer et brûler les feuilles.
+    toxique_animaux: true
+
+  howea-forsteriana:
+    lumiere_niveau: 1
+    lumiere_label: "Lumière moyenne à douce"
+    lumiere_ombre_ok: true
+    lumiere_restriction: "soleil direct"
+    lumiere_badge: "☀️ Lumière moyenne à douce · 🌘 faible tolérée · 🚫 soleil direct"
+    dessin_proche: pachira-aquatica
+    nom_fr: Kentia
+    nom_latin: Howea forsteriana
+    arrosage:
+      base_jours: 9
+      hiver_facteur: 1.5
+      min_jours: 5
+      max_jours: 20
+      volume_ratio: 0.25
+      comment: >-
+        Attendre que le tiers supérieur du terreau soit bien sec avant
+        d'arroser à nouveau. Verser l'eau progressivement sur l'ensemble du
+        pot pour mouiller uniformément les racines. Laisser l'excès d'eau
+        s'écouler totalement avant de remettre le pot en place. Ne jamais
+        laisser d'eau stagner dans le fond du cache-pot.
+    fertilisation: {base_jours: 30}
+    rempotage: {base_mois: 36}
+    lumiere_texte: >-
+        Placer dans un endroit bénéficiant d'une lumière indirecte tamisée ou
+        à quelques mètres d'une fenêtre. Tolère parfaitement les pièces moins
+        lumineuses et les coins d'ombre modérée. Éloigner impérativement des
+        rayons directs du soleil pour préserver les palmes.
+    toxique_animaux: false
+
+  codiaeum-variegatum:
+    lumiere_niveau: 2
+    lumiere_label: "Lumière très vive"
+    lumiere_ombre_ok: false
+    lumiere_restriction: "ombre"
+    lumiere_badge: "☀️☀️ Lumière très vive · 🚫 ombre"
+    dessin_proche: pachira-aquatica
+    nom_fr: Croton
+    nom_latin: Codiaeum variegatum
+    arrosage:
+      base_jours: 6
+      hiver_facteur: 1.5
+      min_jours: 3
+      max_jours: 14
+      volume_ratio: 0.22
+      comment: >-
+        Maintenir le substrat légèrement humide en permanence sans pour autant
+        le détremper. Arroser dès que le premier centimètre de terre devient
+        sec sous le doigt. Évacuer rapidement l'eau accumulée sous le pot
+        après chaque arrosage. Un laisser-sécher trop prononcé provoque le
+        flétrissement et la chute des feuilles du bas.
+    fertilisation: {base_jours: 21}
+    rempotage: {base_mois: 24}
+    lumiere_texte: >-
+      La fenêtre la plus lumineuse du logement, et le plus près possible de la
+      vitre. Accepte quelques heures de soleil direct par jour, ce qui est même ce
+      qui garantit ses couleurs. Trop sombre, il verdit entièrement puis perd ses
+      feuilles — un croton vert est un croton mal placé.
+    toxique_animaux: true
+
+# ═══════════════════════════════════════════════════════════════════
+# INVENTAIRE — un exemple, a remplacer par tes plantes
+#
+# `arrose_il_y_a` : jours depuis le dernier arrosage, lu une seule fois, au
+# premier demarrage. Une date exacte marche aussi : `dernier_arrosage: 2026-05-01`.
+# ═══════════════════════════════════════════════════════════════════
+
+emplacements:
+  - cle: salon-table
+    nom: Table basse
+    piece: Salon
+    orientation: sud
+    distance_m: 1.5
+
+  - cle: cuisine-rebord
+    nom: Rebord de fenêtre
+    piece: Cuisine
+    orientation: sud
+    distance_m: 0
+
+  - cle: chambre-commode
+    nom: Commode
+    piece: Chambre
+    orientation: est
+    distance_m: 1
+
+  - cle: bureau-etagere
+    nom: Étagère
+    piece: Bureau
+    orientation: est
+    distance_m: 2
+
+  - cle: bain-etagere
+    nom: Étagère du haut
+    piece: Salle de bain
+    orientation: nord
+    distance_m: 2
+
+plantes:
+  - cle: monstera-adansonii
+    nom: Monstera adansonii
+    espece: monstera-adansonii
+    emplacement: salon-table
+    pot_diametre_cm: 14
+    pot_matiere: plastique
+    arrose_il_y_a: 6
+
+  - cle: plante-araignee
+    nom: Plante araignée
+    espece: chlorophytum-comosum
+    emplacement: salon-table
+    pot_diametre_cm: 12
+    pot_matiere: ceramique
+    arrose_il_y_a: 7
+
+  - cle: cactus-raquette
+    nom: Cactus raquette
+    espece: cactus
+    emplacement: cuisine-rebord
+    pot_diametre_cm: 9
+    pot_matiere: terre_cuite
+    arrose_il_y_a: 20
+
+  - cle: pilea
+    nom: Pilea
+    espece: pilea-peperomioides
+    emplacement: cuisine-rebord
+    pot_diametre_cm: 12
+    pot_matiere: terre_cuite
+    arrose_il_y_a: 4
+
+  - cle: cactus-de-noel
+    nom: Cactus de Noël
+    espece: schlumbergera
+    emplacement: chambre-commode
+    pot_diametre_cm: 11
+    pot_matiere: plastique
+    arrose_il_y_a: 9
+
+  - cle: fittonia
+    nom: Fittonia rouge
+    espece: fittonia-albivenis
+    emplacement: bureau-etagere
+    pot_diametre_cm: 9
+    pot_matiere: plastique
+    arrose_il_y_a: 6
+
+  - cle: fougere
+    nom: Fougère nid d’oiseau
+    espece: asplenium-nidus
+    emplacement: bain-etagere
+    pot_diametre_cm: 13
+    pot_matiere: plastique
+    arrose_il_y_a: 5
+
+  - cle: sansevieria
+    nom: Langue de belle-mère
+    espece: dracaena-trifasciata
+    emplacement: bain-etagere
+    pot_diametre_cm: 15
+    pot_matiere: ceramique
+    arrose_il_y_a: 12

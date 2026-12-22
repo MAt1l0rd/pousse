@@ -1,0 +1,1569 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Pousse — vert profond, verre dépoli, Cormorant.
+
+   La signature du dessin est la LUMIÈRE : chaque plante est posée sur
+   une flaque de lumière dont la couleur dit son état. Verte, tout va ;
+   ambre, elle attend. La grille se lit avant le premier mot.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('fonts/cormorant-garamond.woff2') format('woff2-variations'),
+       url('fonts/cormorant-garamond.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Rôle des couleurs d'interface :
+     --nuit fond · --mousse surfaces posées sur le fond · --sauge accent et
+     action · --creme texte · --creme-dim texte secondaire · --ambre état
+     « à regarder / oubliée » · --corail erreur et danger, seul rouge de l'app. */
+  --duree-couleur: .18s;
+  --tap: 44px;
+  --nuit:        #173523;
+  --mousse:      #21432E;
+  --verre:       rgba(214, 238, 208, .085);
+  --verre-haut:  rgba(236, 243, 231, .145);
+  --bord:        rgba(214, 238, 208, .19);
+  --bord-fort:   rgba(214, 238, 208, .28);
+  --sauge:       #A9D6A0;
+  --creme:       #ECF3E7;
+  --creme-dim:   #AEC3AA;
+  --ambre:       #E9B44C;
+  --corail:      #E07A5F;
+
+  /* Couleurs des illustrations. Une plante n'est pas « verte » : le rouge des
+     nervures du fittonia et la marge jaune du sansevieria sont ce par quoi on
+     les reconnaît avant leur silhouette. */
+  --i-feuille:        #57A468;
+  --i-feuille-clair:  #86CE84;
+  --i-feuille-sombre: #35774B;
+  --i-ombre-vert:     #1E4A31;
+  --i-lueur:          #EAF7E2;
+
+  --i-fittonia-clair: #A8536A;
+  --i-fittonia-sombre:#6B2B41;
+  --i-fittonia-nervure:#F3B9C4;
+  --i-rose:           #F2607F;
+
+  --i-sanse-clair:    #4E8F5E;
+  --i-sanse-sombre:   #24593A;
+  --i-sanse-marbrure: #A9CE9C;
+  --i-jaune:          #D8C35F;
+
+  /* Sept feuillages de plus. Une plante ne se reconnait pas a sa silhouette
+     mais a sa couleur : un scindapsus argente, un tradescantia pourpre et un
+     pothos lime ont le meme port et ne se confondent jamais. */
+  --i-bleu-clair:      #7FA88C;
+  --i-bleu-sombre:     #3D6B5C;
+  --i-argent-clair:    #B9CBB4;
+  --i-argent-sombre:   #5C8368;
+  --i-pourpre-clair:   #8E5E86;
+  --i-pourpre-sombre:  #4A2C4C;
+  --i-lime-clair:      #B7D96A;
+  --i-lime-sombre:     #6B9A3E;
+  --i-panache-clair:   #E4EFD6;
+  --i-panache-sombre:  #4E8A5C;
+  --i-bronze-clair:    #B98A5C;
+  --i-bronze-sombre:   #6B4630;
+  --i-rose-clair:      #E2A0B4;
+  --i-rose-sombre:     #8E4E68;
+
+  --i-cactus-clair:   #9CC97A;
+  --i-cactus-sombre:  #5A9150;
+  --i-areole:         #F0E2A8;
+
+  --i-fronde-clair:   #8FD07A;
+  --i-fronde-sombre:  #3E8449;
+
+  --i-creme-feuille:  #EAF3D8;
+
+  --i-tronc:          #6B4E3A;
+  --i-tronc-clair:    #9A7658;
+
+  --i-fleur-clair:    #E03A48;
+  --i-fleur:          #A8172C;
+  --i-fleur-coeur:    #F8D7CF;
+
+  --halo:  rgba(169, 214, 160, .52);
+  --r:     20px;
+  --r-sm:  12px;
+  --gap:   14px;
+  --marge: 18px;
+
+  --serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --sans:  system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--nuit); }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--creme);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Le dégradé vit sur son propre calque fixe. `background-attachment: fixed`
+   faisait repeindre toute la page à chaque image de défilement. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 100lvh;
+  z-index: -1;
+  background:
+    radial-gradient(120% 60% at 50% -10%, #27543C 0%, transparent 62%),
+    radial-gradient(80% 40% at 90% 8%, rgba(169, 214, 160, .11) 0%, transparent 60%);
+}
+
+#app {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0 var(--marge) calc(40px + env(safe-area-inset-bottom));
+}
+
+h1, h2 { margin: 0; font-weight: 400; }
+
+/* Cormorant sort des chiffres bas-de-casse par defaut : « 12 » se lisait
+   « I2 » dans les mesures. On force les figures alignees partout ou la
+   serif porte des nombres. */
+.entete__titre, .alerte__titre, .piece__nom, .bloc__titre,
+.mesure__tete b, .heros__texte h1, .feuille__tete h2, .vide__titre {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+}
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+:focus-visible {
+  outline: 2px solid var(--sauge);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- verre ---------- */
+
+.alerte, .carte, .attributs, .bloc, .feuille {
+  background: linear-gradient(180deg, var(--verre-haut), var(--verre));
+  border: 1px solid var(--bord);
+  border-radius: var(--r);
+}
+
+/* ---------- en-tête ---------- */
+
+.entete {
+  padding: calc(28px + env(safe-area-inset-top)) 2px 20px;
+}
+
+.entete__date {
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--creme-dim);
+}
+
+.entete__titre {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: .005em;
+  margin-top: 6px;
+}
+
+/* ---------- bandeau du jour ---------- */
+
+.alerte { padding: 18px; margin-bottom: 30px; }
+
+.alerte__tete {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.alerte__titre {
+  font-family: var(--serif);
+  font-size: 25px;
+  line-height: 1.15;
+  letter-spacing: .005em;
+  text-wrap: balance;
+}
+
+.alerte__sous {
+  margin-top: 5px;
+  font-size: 13.5px;
+  color: var(--creme-dim);
+}
+
+.alerte--calme .alerte__titre { color: var(--sauge); }
+
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  margin: 15px 0 0;
+  padding: 0;
+}
+
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px 6px 8px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--creme);
+  transition: border-color var(--duree-couleur), background var(--duree-couleur);
+}
+
+.pastille:active { background: rgba(214, 238, 208, .08); }
+.pastille .ic { color: var(--sauge); opacity: .9; }
+
+.pastille--retard { border-color: rgba(233, 180, 76, .42); }
+.pastille--retard .ic { color: var(--ambre); }
+.pastille em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--ambre);
+  letter-spacing: .02em;
+}
+
+/* ---------- boutons ---------- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--creme);
+  font: 500 13.5px var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--duree-couleur), border-color var(--duree-couleur);
+}
+
+.bouton:hover { background: rgba(214, 238, 208, .07); }
+.bouton:active { background: rgba(214, 238, 208, .13); }
+.bouton--petit { padding: 7px 12px; font-size: 12.5px; }
+
+.bouton--plein {
+  width: 100%;
+  justify-content: center;
+  padding: 14px;
+  background: var(--sauge);
+  border-color: var(--sauge);
+  color: #12291D;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bouton--plein:hover { background: #B9E0B0; }
+
+.lien-action {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--ambre);
+  font: 500 12.5px var(--sans);
+  letter-spacing: .02em;
+  cursor: pointer;
+}
+
+.ic-bouton {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--bord);
+  border-radius: 50%;
+  background: rgba(18, 41, 29, .72);
+  color: var(--creme);
+  cursor: pointer;
+}
+
+.ic-bouton:hover { border-color: var(--bord-fort); }
+
+/* ---------- pièces ---------- */
+
+.piece { margin-bottom: 30px; }
+
+.piece__tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px 12px;
+}
+
+.piece__nom {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+
+.piece__calme {
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--creme-dim);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap);
+}
+
+/* ---------- carte plante ---------- */
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.carte--du { border-color: rgba(233, 180, 76, .34); --halo: rgba(233, 180, 76, .55); }
+
+/* La flaque de lumière : l'état de la plante se voit avant de se lire. */
+.carte__scene {
+  position: relative;
+  padding: 12px 10px 0;
+  background: radial-gradient(120% 78% at 26% 0%, rgba(236, 243, 231, .09), transparent 62%);
+}
+
+.carte__scene::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 76%;
+  height: 30px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--halo) 0%, transparent 72%);
+}
+
+.illus {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+}
+
+.carte__pied {
+  padding: 10px 13px 14px;
+  border-top: 1px solid var(--bord);
+  margin-top: 6px;
+}
+
+.carte__nom {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .005em;
+  line-height: 1.25;
+}
+
+.carte__badge {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--creme-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.carte__etat {
+  margin-top: 7px;
+  font-size: 12px;
+  color: var(--creme-dim);
+}
+
+.carte__etat.est-du { color: var(--ambre); font-weight: 500; }
+
+.pied {
+  padding: 4px 2px 0;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--creme-dim);
+  text-align: center;
+}
+
+/* ---------- fiche : le héros ---------- */
+
+.heros {
+  position: relative;
+  margin: 0 calc(-1 * var(--marge));
+  height: 62vw;
+  max-height: 340px;
+  overflow: hidden;
+}
+
+.heros__photo, .heros__illus {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heros__illus {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(70% 70% at 50% 40%, #27543C, transparent 70%);
+}
+
+.heros__illus .illus { width: auto; height: 78%; }
+
+.heros::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 41, 29, .55) 0%, transparent 34%,
+              rgba(18, 41, 29, .35) 62%, var(--nuit) 100%);
+}
+
+.heros__retour {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  left: var(--marge);
+  z-index: 2;
+}
+
+.heros__texte {
+  position: absolute;
+  z-index: 2;
+  left: var(--marge);
+  right: var(--marge);
+  bottom: 14px;
+}
+
+.heros__texte h1 {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 300;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.heros__texte p {
+  margin-top: 3px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--creme-dim);
+}
+
+.lieu {
+  padding: 14px 2px 16px;
+  font-size: 13px;
+  color: var(--creme-dim);
+}
+
+.lieu__badge { display: block; margin-top: 4px; color: var(--creme); }
+
+/* ---------- attributs ---------- */
+
+.attributs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 14px 6px;
+  margin-bottom: 26px;
+}
+
+.attribut {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  text-align: center;
+  padding: 0 4px;
+  border-left: 1px solid var(--bord);
+}
+
+.attribut:first-child { border-left: 0; }
+.attribut__ic { color: var(--sauge); }
+
+.attribut__titre {
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--creme-dim);
+}
+
+.attribut__valeur { font-size: 12.5px; line-height: 1.25; }
+
+/* ---------- blocs de la fiche ---------- */
+
+.bloc { padding: 16px; margin-bottom: 18px; }
+
+.bloc__tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bloc__titre {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-style: italic;
+  letter-spacing: .01em;
+}
+
+.prose {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #CFDCCB;
+}
+
+.prose b { color: var(--creme); font-weight: 600; }
+.prose--vide { color: var(--creme-dim); }
+
+/* ---------- soins ---------- */
+
+.soins { list-style: none; margin: 12px 0 0; padding: 0; }
+
+.soin {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 0;
+  border-top: 1px solid var(--bord);
+}
+
+.soin:first-child { border-top: 0; padding-top: 2px; }
+.soin__ic { color: var(--creme-dim); padding-top: 1px; }
+.soin.est-du .soin__ic { color: var(--ambre); }
+.soin__corps { flex: 1; min-width: 0; }
+.soin__nom { font-size: 14.5px; font-weight: 600; }
+
+.soin__quand {
+  font-size: 12.5px;
+  color: var(--creme-dim);
+  margin-top: 1px;
+}
+
+.soin.est-du .soin__quand { color: var(--ambre); }
+
+.calcul { margin-top: 8px; }
+
+.calcul summary {
+  font-size: 12px;
+  color: var(--sauge);
+  cursor: pointer;
+  list-style: none;
+}
+
+.calcul summary::-webkit-details-marker { display: none; }
+.calcul summary::before { content: '↳ '; opacity: .6; }
+
+.calcul ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--bord);
+  border-radius: var(--r-sm);
+  font-size: 12.5px;
+}
+
+.calcul li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  color: var(--creme-dim);
+}
+
+.calcul li b { color: var(--creme); font-variant-numeric: tabular-nums; }
+
+/* ---------- croissance ---------- */
+
+.mesures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.mesure__tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--creme-dim);
+}
+
+.mesure__tete b {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--creme);
+}
+
+.courbe { width: 100%; height: 62px; margin: 4px 0 2px; overflow: visible; }
+.mesure__pied { font-size: 11.5px; color: var(--creme-dim); }
+
+/* ---------- journal ---------- */
+
+.journal { list-style: none; margin: 14px 0 0; padding: 0; }
+
+.entree {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 0;
+  border-top: 1px solid var(--bord);
+}
+
+.entree:first-child { border-top: 0; }
+.entree__ic { color: var(--sauge); opacity: .85; padding-top: 2px; }
+.entree__corps { flex: 1; min-width: 0; }
+
+.entree__tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.entree__tete span { font-size: 11.5px; color: var(--creme-dim); white-space: nowrap; }
+.entree__note { margin-top: 3px; font-size: 13.5px; line-height: 1.5; color: #CFDCCB; }
+
+.puces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+
+.puce {
+  padding: 3px 9px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  font-size: 11px;
+  color: var(--creme-dim);
+}
+
+.puce--symptome { border-color: rgba(233, 180, 76, .3); color: var(--ambre); }
+
+.pellicule {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pellicule::-webkit-scrollbar { display: none; }
+
+.pellicule img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--bord);
+  flex: none;
+}
+
+.entree__actions { display: flex; gap: 4px; opacity: .55; }
+.entree__actions .ic-bouton { width: 28px; height: 28px; border: 0; background: none; }
+.entree__actions:hover { opacity: 1; }
+
+/* ---------- feuille de saisie ---------- */
+
+.voile {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.feuille {
+  width: min(620px, 100%);
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 20px var(--marge) calc(24px + env(safe-area-inset-bottom));
+  border-radius: var(--r) var(--r) 0 0;
+  background: linear-gradient(180deg, #21402C, #172F20);
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.feuille__tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.feuille__tete h2 { font-family: var(--serif); font-size: 26px; font-style: italic; }
+
+.champ { display: block; margin-bottom: 16px; border: 0; padding: 0; }
+
+.champ > span, .champ > legend {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--creme-dim);
+}
+
+.champ i { font-style: normal; opacity: .6; text-transform: none; letter-spacing: 0; }
+
+/* Tous les champs de saisie, pas seulement ceux typés. Un `<input>` sans
+   attribut `type` est un champ texte : oublié ici, il ressortait en blanc
+   avec la bordure du navigateur, au milieu d'un formulaire vert sombre. */
+/* ⚠️ Les cases et les radios sont exclues : elles vivent AUSSI dans un
+   `.champ` (les chips de symptômes, la liste des emplacements), et une
+   case à cocher en pleine largeur avec 11 px de rembourrage détruit ces
+   deux formulaires d'un coup. */
+.champ input:not([type=radio]):not([type=checkbox]),
+.champ select,
+.champ textarea,
+.duo input:not([type=radio]):not([type=checkbox]),
+.duo select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--bord);
+  border-radius: var(--r-sm);
+  background: rgba(18, 41, 29, .5);
+  color: var(--creme);
+  font: 15px var(--sans);
+}
+
+.champ textarea { resize: vertical; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background var(--duree-couleur), border-color var(--duree-couleur);
+}
+
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip:has(input:checked) {
+  background: rgba(169, 214, 160, .16);
+  border-color: var(--sauge);
+  color: var(--creme);
+}
+.chip:has(input:focus-visible) { outline: 2px solid var(--sauge); outline-offset: 2px; }
+
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.duo span { display: block; margin-bottom: 6px; font-size: 12.5px; color: var(--creme-dim); }
+
+/* ---------- attente et vide ---------- */
+
+/* Paraît seulement si l'attente dure : sous 150 ms, un squelette n'est qu'un flash. */
+.skel { display: grid; gap: 14px; padding-top: 90px; animation: fondu .2s ease .15s backwards; }
+.skel div {
+  height: 84px;
+  border-radius: var(--r);
+  background: var(--verre-haut);
+  animation: respire-skel 1.3s ease-in-out infinite alternate;
+}
+
+.vide { padding: 90px 10px; text-align: center; }
+.vide__titre { font-family: var(--serif); font-size: 30px; font-style: italic; }
+.vide__texte { margin: 8px 0 18px; font-size: 14px; color: var(--creme-dim); }
+
+/* ---------- mouvement ---------- */
+
+@keyframes fondu { from { opacity: 0; } }
+@keyframes respire-skel { from { opacity: .45; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* ---------- écrans larges ---------- */
+
+@media (min-width: 560px) {
+  .grille { grid-template-columns: repeat(3, 1fr); }
+  .entete__titre { font-size: 52px; }
+}
+
+/* ── Déplacer une plante ───────────────────────────────────────────
+   Le lieu n'est plus une étiquette : c'est la commande qui l'ouvre. */
+
+.lieu__bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.lieu__crayon {
+  display: inline-flex;
+  opacity: .55;
+  transition: opacity var(--duree-couleur) ease;
+}
+
+.lieu__bouton:hover .lieu__crayon,
+.lieu__bouton:focus-visible .lieu__crayon { opacity: 1; }
+
+.lieux { display: flex; flex-direction: column; gap: 4px; }
+
+.lieux__piece {
+  margin: 12px 0 2px;
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--creme-dim);
+}
+.lieux__piece:first-child { margin-top: 0; }
+
+.lieux__choix {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  background: var(--verre);
+  cursor: pointer;
+}
+
+.lieux__choix:has(input:checked) {
+  border-color: var(--sauge);
+  background: var(--verre-haut);
+}
+
+.lieux__nom { font-size: 15px; }
+.lieux__lum { font-size: 12px; color: var(--creme-dim); text-align: right; }
+
+.chip--seul { display: inline-flex; margin-bottom: 12px; }
+
+.aide {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--creme-dim);
+}
+
+.feuille details > summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--creme-dim);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   RAYON, PHOTOS, JAUGE DE LUMIÈRE, ROULEMENT
+   ═══════════════════════════════════════════════════════════════════ */
+
+#app { position: relative; z-index: 1; }
+
+/* ── Jauge de lumière ─────────────────────────────────────────────── */
+
+.jauge-lum {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  color: var(--creme-dim);
+  font-size: 12px;
+}
+
+.jl__piste { display: inline-flex; align-items: center; gap: 2px; }
+
+.jl__s circle, .jl__non circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.jl__s .jl__rayons path, .jl__non path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.jl__lune path { fill: currentColor; }
+
+/* Éteint : le contour seul, très en retrait. Allumé : plein et ambré.
+   La jauge se lit d'un coup d'œil, comme un niveau de batterie. */
+.jl__s { opacity: .3; }
+.jl__s .jl__rayons { opacity: 0; }
+.jl__s.est-on { opacity: 1; color: var(--creme); }
+.jl__s.est-on circle { fill: currentColor; }
+.jl__s.est-on .jl__rayons { opacity: 1; }
+
+.jl__lune { color: currentColor; opacity: .8; }
+.jl__interdit { display: inline-flex; color: var(--creme-dim); opacity: .8; }
+.jl__txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   FICHE SUPERPOSÉE — la plante reste, les infos passent
+   ═══════════════════════════════════════════════════════════════════ */
+
+.fond {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 68vh;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.fond__photo, .fond__illus {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* Ancree en haut plutot que centree : centrer une illustration plus grande
+   la pousse aussi vers le bas, exactement ou la lame de contenu commence.
+   Ancrer en haut laisse grandir vers le haut, dans l'espace libre. */
+.fond__illus {
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  background: radial-gradient(72% 66% at 50% 38%, #2A5A40, transparent 72%);
+}
+.fond__illus .illus { width: auto; height: 68%; margin-top: 2vh; }
+
+/* Le fond doit porter du texte clair sans le noyer : on assombrit par le bas
+   et on teinte vers le vert de la page, pour que la photo appartienne a
+   l'ecran plutot que d'y etre collee. */
+.fond__voile {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(18, 41, 29, .34) 0%, rgba(18, 41, 29, .05) 26%,
+                    rgba(18, 41, 29, .62) 74%, var(--nuit) 100%),
+    linear-gradient(to bottom, transparent, rgba(18, 41, 29, .3));
+}
+
+.fiche--superposee {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+}
+
+.fiche__barre {
+  position: sticky;
+  top: max(10px, env(safe-area-inset-top));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.fiche__nav { display: flex; gap: 8px; }
+
+/* Le titre vit sur la photo : il monte avec le scroll et s'efface sous la
+   lame de contenu, au lieu d'etre pousse hors de l'ecran d'un bloc. */
+.fiche__titre {
+  padding: 38vh 4px 26px;
+  text-shadow: 0 2px 18px rgba(9, 23, 16, .55);
+}
+
+.fiche__titre h1 {
+  margin: 0;
+  font-size: clamp(34px, 9vw, 44px);
+  line-height: 1.05;
+}
+
+.fiche__titre p {
+  margin: 6px 0 0;
+  color: var(--creme);
+  opacity: .82;
+}
+
+/* La lame. Translucide en haut : on devine la plante dessous, ce qui rattache
+   les infos a la plante qu'elles decrivent. Plus de flou : recalculer 26 px de
+   backdrop-filter a chaque image de defilement etait le plus gros poste de la fiche. */
+.fiche__corps {
+  position: relative;
+  border-radius: 28px 28px 0 0;
+  border-top: 1px solid var(--bord);
+  background: linear-gradient(180deg, rgba(30, 58, 42, .88), rgba(30, 58, 42, .98) 160px);
+  padding: 20px var(--marge) calc(56px + env(safe-area-inset-bottom));
+  margin: 0 calc(-1 * var(--marge));
+  min-height: 74vh;
+  box-shadow: 0 -22px 44px rgba(9, 23, 16, .34);
+}
+
+/* Les blocs internes s'allegent : sur fond translucide, un panneau opaque
+   casserait l'effet de profondeur qu'on vient de construire. */
+.fiche__corps .bloc,
+.fiche__corps .panneau {
+  background: rgba(236, 243, 231, .06);
+  border-color: rgba(214, 238, 208, .12);
+}
+
+/* ── Finitions de la fiche superposée ─────────────────────────────── */
+
+/* Le titre porte la police de titrage, comme partout ailleurs. */
+.fiche__titre h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+/* Une plante photographiée à contre-jour laisse peu de place au texte
+   blanc : on assombrit juste la bande où le titre se pose. */
+.fond__voile::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  background: linear-gradient(to bottom, transparent, rgba(9, 23, 16, .58));
+}
+
+/* ── Jauge lisible ────────────────────────────────────────────────
+   Le soleil éteint devient un point discret : trois cercles identiques
+   se lisaient comme une pagination, pas comme un niveau. */
+
+.jl__s:not(.est-on) circle { r: 1.5; fill: currentColor; stroke: none; }
+.jl__s:not(.est-on) { opacity: .28; }
+
+.jl__interdit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--creme-dim);
+  font-size: 11.5px;
+  letter-spacing: .01em;
+}
+
+.jauge-lum { flex-wrap: wrap; row-gap: 2px; }
+
+/* Un coin plus lumineux que ce que la plante supporte. L'ambre, ici comme
+   ailleurs, ne décore pas : il signale un dépassement de seuil. */
+.attribut--alerte .attribut__valeur { color: var(--ambre); }
+
+.attribut__note {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--ambre);
+  opacity: .85;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   AJOUTER UNE PLANTE
+   ═══════════════════════════════════════════════════════════════════ */
+
+.bouton--ajout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+  text-decoration: none;
+}
+
+.lien-retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--creme-dim);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* La zone de dépôt. Le champ fichier natif est illisible sur iOS ; on le
+   masque et c'est le label qui porte l'apparence — il reste cliquable et
+   déclenche l'appareil photo. */
+.depose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 16px;
+  border: 1px dashed var(--bord-fort);
+  border-radius: var(--r, 14px);
+  background: var(--verre);
+  cursor: pointer;
+  text-align: center;
+}
+.depose input { position: absolute; width: 0; height: 0; opacity: 0; }
+.depose__ic { display: inline-flex; color: var(--sauge); }
+.depose__texte { font-size: 14px; color: var(--creme-dim); }
+
+.apercus { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.apercu {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--bord);
+}
+
+.apercu-dessin {
+  display: grid;
+  place-items: center;
+  margin: 6px 0 2px;
+}
+.apercu-dessin .illus { height: 130px; width: auto; }
+
+/* L'attente. Vingt secondes sans rien à regarder passent pour une panne :
+   on dit ce qui se passe et combien de temps ça prend. */
+.attente {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 60vh;
+  text-align: center;
+  padding: 0 24px;
+}
+.attente__pulse { color: var(--sauge); }
+.attente__titre { font-family: var(--serif); font-size: 24px; margin: 0; }
+.attente__sous { color: var(--creme-dim); margin: 0; max-width: 30ch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .attente__pulse { animation: respire 2.2s ease-in-out infinite; }
+  @keyframes respire {
+    0%, 100% { opacity: .45; transform: scale(.94); }
+    50%      { opacity: 1;   transform: scale(1.06); }
+  }
+}
+
+/* Voile d'attente : il couvre TOUT pendant un appel à l'IA. Ce n'est pas
+   décoratif — tant qu'il est là, plus rien dessous n'est cliquable, donc une
+   analyse ne peut plus être cassée par un tap au mauvais moment. */
+.voile {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(9, 26, 16, .94);
+}
+.voile .attente { min-height: auto; }
+.voile__garde {
+  color: var(--creme-dim);
+  font-size: 13px;
+  margin: 2px 0 4px;
+  max-width: 28ch;
+}
+.voile .bouton { margin-top: 6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .voile:not([data-voile]) { animation: voile-entre .18s ease-out both; }
+  @keyframes voile-entre { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* Les feuilles de saisie ne sont pas des attentes : ancrées en bas, sans teinte
+   de départ, c'est `montrerFeuille` qui pose le fond au rythme du ressort. */
+.voile[data-voile] {
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  background: none;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+.bloc--note {
+  border-color: rgba(233, 180, 76, .34);
+  background: rgba(233, 180, 76, .07);
+}
+
+
+/* Un bouton désactivé doit se voir comme tel : plein et lumineux, il
+   invitait à appuyer alors qu'il ne répondait pas. */
+.bouton:disabled,
+.bouton[disabled] {
+  opacity: .42;
+  cursor: not-allowed;
+}
+
+/* Le sélecteur natif garde sa flèche système ; on lui rend juste le fond
+   et la couleur du reste du formulaire. */
+.champ select, .duo select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--creme-dim) 50%),
+                    linear-gradient(135deg, var(--creme-dim) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 30px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DOCTEUR PLANTE
+   ═══════════════════════════════════════════════════════════════════ */
+
+.bouton--docteur {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 var(--gap);
+  text-decoration: none;
+}
+
+.question {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* La gravité colore le bloc, pas seulement une étiquette : c'est la
+   première chose à lire, avant même le nom du diagnostic. */
+.bloc--diagnostic { border-width: 1px; }
+
+.gravite {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.grave--benin  { border-color: rgba(169, 214, 160, .34); }
+.grave--benin .gravite {
+  background: rgba(169, 214, 160, .16); color: var(--sauge);
+}
+
+.grave--traiter { border-color: rgba(233, 180, 76, .38); }
+.grave--traiter .gravite {
+  background: rgba(233, 180, 76, .16); color: var(--ambre);
+}
+
+/* L'urgence est le seul endroit de l'application qui porte du rouge. Il ne
+   décore rien : il dit qu'un jour de retard compte. */
+.grave--urgent { border-color: color-mix(in srgb, var(--corail) 50%, transparent); }
+.grave--urgent .gravite {
+  background: color-mix(in srgb, var(--corail) 18%, transparent); color: #F0A38C;
+}
+
+.diagnostic__titre {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.traitement {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.traitement li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: baseline;
+}
+
+/* Le moment sur sa propre colonne : on lit d'abord QUAND, puis quoi. Une
+   liste d'actions sans échéance se relit sans savoir par où commencer. */
+.traitement__quand {
+  grid-row: span 2;
+  min-width: 82px;
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--creme-dim);
+  padding-top: 2px;
+}
+
+/* ---------- rappels d'arrosage, portraits, vues, formulaire Modifier ---------- */
+
+/* « À vérifier » est un rappel, pas une alerte : sauge, jamais d'ambre. */
+.carte__etat.est-doux, .soin.est-doux .soin__quand { color: var(--sauge); }
+.soin.est-doux .soin__ic { color: var(--sauge); }
+
+.alerte__surtitre {
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--creme-dim);
+}
+
+/* Le PNG détouré porte déjà son ombre : aucun fond, bord ni arrondi, juste un
+   ancrage en bas du conteneur du dessin. */
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.carte__scene--portrait { padding-bottom: 0; }
+.carte__scene--portrait .portrait { aspect-ratio: 1 / 1; height: auto; }
+/* Un portrait se regarde en entier, pot compris : le titre descend sous la
+   plante au lieu de se poser dessus, et le voile ne touche que le bas de
+   l'image. Le dessin, lui, garde sa mise en scene plus sombre. */
+.fond--portrait { height: 80vh; }
+.fond--portrait .fond__illus .portrait {
+  width: auto; max-width: 92%; height: 47vh; margin-top: 7vh;
+}
+.fond--portrait .fond__voile {
+  background: linear-gradient(to bottom, rgba(18, 41, 29, .22) 0%, transparent 10%,
+                              transparent 66%, rgba(18, 41, 29, .72) 84%, var(--nuit) 100%);
+}
+.fond--portrait .fond__voile::after { display: none; }
+.fiche--portrait .fiche__titre { padding-top: 50vh; }
+
+.liens-vues {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin: 18px 0 4px;
+  font-size: 12.5px;
+}
+.liens-vues a { color: var(--creme-dim); text-decoration: underline; text-underline-offset: 3px; }
+
+.bandeau-archive {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--bord);
+  border-radius: 14px;
+  background: var(--verre);
+  font-size: 13px;
+  color: var(--creme-dim);
+}
+
+.soin__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.soin__explique { margin-top: 6px; font-size: 12px; color: var(--creme-dim); }
+.lien-discret {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--creme-dim);
+  font: 12.5px var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.lien-danger { display: block; margin: 8px auto 0; }
+.champ-erreur { margin-top: 8px; font-size: 12.5px; color: var(--ambre); }
+
+/* Pièces des colocs : repliables, en retrait. Le summary reprend la tête de
+   section pour que rien ne saute à l'ouverture. */
+.piece--coloc { opacity: .82; }
+.piece--coloc[open] { opacity: 1; }
+.piece--coloc > summary { cursor: pointer; list-style: none; }
+.piece--coloc > summary::-webkit-details-marker { display: none; }
+.piece--coloc .piece__nom { color: var(--creme-dim); }
+.piece__chevron { display: inline-flex; vertical-align: -2px; margin-left: 4px;
+  transform: rotate(180deg); transition: transform var(--duree-vif, .3s) var(--ressort-vif, ease); }
+.piece--coloc[open] .piece__chevron { transform: rotate(-90deg); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   MOUVEMENT — les courbes viennent de lib/mouvement.js
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Une fiche qu'on glisse sort de l'écran : sans ça, la page gagnerait une largeur. */
+html { overflow-x: clip; }
+[hidden] { display: none !important; }
+
+/* L'appui : net à l'enfoncement (80 ms), sur ressort au retour. Une seule règle,
+   et toute l'app répond sous le doigt. `manipulation` retire l'attente du
+   double-tap : le clic part dès le relâcher. */
+a, button, summary, label, .chip, .carte {
+  touch-action: manipulation;
+}
+.bouton, .ic-bouton, .pastille, .chip, .lien-action, .lien-discret, .lieu__bouton, .lieux__choix {
+  transition: background-color var(--duree-couleur), border-color var(--duree-couleur), color var(--duree-couleur), opacity var(--duree-couleur),
+              transform var(--duree-vif, .3s) var(--ressort-vif, cubic-bezier(.3, 1.3, .5, 1));
+}
+.carte {
+  transition: border-color var(--duree-couleur),
+              transform var(--duree-vif, .3s) var(--ressort-vif, cubic-bezier(.3, 1.3, .5, 1));
+}
+:is(.bouton, .ic-bouton, .pastille, .chip, .lien-action, .lien-discret, .lieu__bouton, .lieux__choix):active:not(:disabled) {
+  transform: scale(.96);
+  transition-duration: .08s;
+}
+.carte:active { transform: scale(.975); transition-duration: .08s; }
+.piece--coloc > summary { transition: opacity var(--duree-couleur); }
+.piece--coloc > summary:active { opacity: .6; }
+.calcul summary { touch-action: manipulation; }
+
+/* Un bouton parti n'est pas un bouton mort : il dit que c'est noté. */
+.bouton.est-parti { border-color: var(--sauge); color: var(--sauge); opacity: .85; }
+.bouton:disabled { cursor: default; }
+
+/* Fiche : le glisser horizontal est à nous, le défilement reste au navigateur. */
+[data-glissable] { touch-action: pan-y; }
+.fond__illus--voisine { position: absolute; inset: 0; }
+
+/* Le portrait pendant son vol, au-dessus de tout. */
+.vol {
+  position: fixed;
+  z-index: 40;
+  transform-origin: 0 0;
+  margin: 0;
+  max-width: none;
+  pointer-events: none;
+  object-fit: fill;
+}
+
+/* Poignée de la feuille : montre qu'elle se tire. */
+.feuille__tete { position: relative; touch-action: none; cursor: grab; }
+.feuille__tete::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 2px;
+  background: var(--bord-fort);
+}
+
+/* Pilule partagée : un seul fond qui voyage d'un choix à l'autre. */
+.chips--pilule { position: relative; }
+.chips--pilule .chip { position: relative; }
+.chips--pilule .chip:has(input:checked) { background: transparent; border-color: transparent; }
+.pilule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1px solid var(--sauge);
+  border-radius: 999px;
+  background: rgba(169, 214, 160, .16);
+  transition: transform var(--duree-vif, .3s) var(--ressort-vif, ease),
+              width var(--duree-vif, .3s) var(--ressort-vif, ease),
+              height var(--duree-vif, .3s) var(--ressort-vif, ease);
+}
+
+/* Un mot furtif quand un envoi n'a pas abouti. */
+.signal {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  z-index: 95;
+  max-width: 86vw;
+  padding: 9px 16px;
+  border: 1px solid rgba(233, 180, 76, .42);
+  border-radius: 999px;
+  background: #1D3A29;
+  color: var(--creme);
+  font-size: 13px;
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ---------- chiffres, cibles tactiles, évitement ---------- */
+
+/* Les nombres qui changent gardent leur largeur : rien ne bouge quand 9 devient 10. */
+.carte__etat, .pastille em, .soin__quand, .piece__calme, .pied,
+.attribut__valeur, .entree__tete span {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Zone de toucher de 44 px sans changer le dessin : un pseudo-élément invisible
+   déborde de l'élément. (.chip et .piece--coloc > summary n'ont pas d'autre
+   ::after ; .lien-* et .ic-bouton non plus.) */
+.ic-bouton, .bouton--petit, .chip, .lien-discret, .lien-action, .piece--coloc > summary {
+  position: relative;
+}
+.ic-bouton::after, .bouton--petit::after, .chip::after, .lien-discret::after,
+.lien-action::after, .piece--coloc > summary::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100%, var(--tap));
+  height: max(100%, var(--tap));
+  transform: translate(-50%, -50%);
+}
+
+/* Lien d'évitement : hors écran, il paraît au clavier. */
+.evitement {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--mousse);
+  border: 1px solid var(--sauge);
+  color: var(--creme);
+  font: 500 13.5px var(--sans);
+  transform: translateY(-200%);
+}
+.evitement:focus-visible { transform: none; }
+#app:focus { outline: none; }
+
+/* Squelettes à la forme de l'écran qui arrive. */
+.skel--grille { grid-template-columns: 1fr 1fr; }
+.skel--grille .skel__bandeau { grid-column: 1 / -1; height: 64px; }
+.skel--grille div:not(.skel__bandeau) { height: auto; aspect-ratio: 4 / 5; }
+.skel--fiche .skel__portrait { height: 280px; }
+.skel--fiche .skel__titre { height: 34px; width: 60%; }

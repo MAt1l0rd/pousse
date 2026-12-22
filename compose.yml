@@ -1,0 +1,43 @@
+services:
+  pousse:
+    build:
+      context: .
+      args:
+        # Change les URL des fichiers web : a augmenter apres une mise a jour.
+        VERSION: ${POUSSE_VERSION:-dev}
+    restart: unless-stopped
+    init: true
+    # L'app n'a PAS de mot de passe. Elle n'ecoute donc que sur cette machine ;
+    # pour l'ouvrir au telephone, mets ici une adresse de ton reseau prive,
+    # jamais une adresse publique.
+    ports:
+      - "${POUSSE_ADRESSE:-127.0.0.1}:8084:8084"
+    # Les valeurs viennent d'un fichier .env pose a cote de ce fichier.
+    environment:
+      TZ: ${POUSSE_TZ:-America/Toronto}
+      POUSSE_TZ: ${POUSSE_TZ:-America/Toronto}
+      POUSSE_AI_PROVIDER: ${POUSSE_AI_PROVIDER:-gemini}
+      POUSSE_AI_KEY: ${POUSSE_AI_KEY:-}
+      POUSSE_AI_MODELS: ${POUSSE_AI_MODELS:-}
+      POUSSE_AI_URL: ${POUSSE_AI_URL:-}
+      POUSSE_NTFY_TOPIC: ${POUSSE_NTFY_TOPIC:-}
+      POUSSE_NTFY_SERVER: ${POUSSE_NTFY_SERVER:-https://ntfy.sh}
+      POUSSE_URL_PUBLIQUE: ${POUSSE_URL_PUBLIQUE:-http://localhost:8084}
+      POUSSE_DIGEST_HEURE: ${POUSSE_DIGEST_HEURE:-9}
+    volumes:
+      - donnees:/data
+      - ./seed.yaml:/app/seed.yaml:ro
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8084/api/health')"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  donnees:

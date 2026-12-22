@@ -1,0 +1,24 @@
+{
+  "name": "Pousse",
+  "short_name": "Pousse",
+  "description": "Suivi des soins des plantes d'intérieur",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12291D",
+  "theme_color": "#12291D",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
