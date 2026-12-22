@@ -6,6 +6,17 @@ Tells you which plant needs what today. Pousse keeps your indoor plants in one p
 
 *Example plants. The app is in French.*
 
+## Let an AI set it up
+
+No need to know how to code. Give this message to an AI agent that can run commands on your computer, such as Claude Code or Codex:
+
+```text
+Set up https://github.com/MAt1l0rd/pousse on my computer.
+Read AGENTS.md in that project first and follow it. I am not a programmer.
+```
+
+It asks before installing anything, and leaves passwords and keys to you.
+
 ## Try it in one minute
 
 No server, no key, made-up plants. You need Python 3.
@@ -20,10 +31,16 @@ Open <http://localhost:8000/?mock>.
 
 ## Use it for real
 
-You need Docker.
+With Docker, the app comes back by itself after a restart:
 
 ```bash
 docker compose up -d --build
+```
+
+Without Docker, you need [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv run --no-dev uvicorn api.main:app --port 8084
 ```
 
 Open <http://localhost:8084>. Your plants are listed in `seed.yaml`: replace the examples with yours, then restart.
@@ -32,7 +49,7 @@ Open <http://localhost:8084>. Your plants are listed in `seed.yaml`: replace the
 
 ## Plug in your AI key
 
-Everything works without AI except two features: adding a plant from a photo, and the plant doctor. For those, bring your own key. Create a file named `.env` next to `compose.yml`:
+Everything works without AI except two features: adding a plant from a photo, and the plant doctor. For those, bring your own key. Create a file named `.env` next to `compose.yml`. Without Docker, also add `--env-file .env` after `uv run`:
 
 | Service | What to write in `.env` |
 |---|---|
